@@ -1,19 +1,19 @@
 metadata:
-  last_updated: '2026-05-18'
+  last_updated: '2026-12-14'
   source: manual (Google Scholar)
 papers:
-  2osOgNQ5qMEC:
+  qjMakFHDy7sC:
     title: One-Cycle Structured Pruning via Stability-Driven Subnetwork Search
     year: 2026
-    citations: 4
+    citations: 6
   9yKSN-GCB0IC:
     title: A Study of Structured Pruning for Hybrid Neural Networks
     year: 2024
-    citations: 1
+    citations: 2
   u5HHmVD_uO8C:
     title: A Survey on Efficient Convolutional Neural Networks and Hardware Acceleration
     year: 2022
-    citations: 268
+    citations: 296
   u-x6o8ySG0sC:
     title: Lightweight Room Layout Estimation using a Single Panoramic Image
     year: 2022

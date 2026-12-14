@@ -220,7 +220,7 @@ tt {
     &:hover::before {
       background: var(--global-theme-color);
       transform: scale(1.15);
-      box-shadow: 0 0 0 4px rgba(110, 133, 183, 0.2);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--global-theme-color) 20%, transparent);
     }
 
     .timeline-title {
@@ -333,7 +333,7 @@ button.btn {
 
   &:hover {
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(110, 133, 183, 0.28);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--global-theme-color) 28%, transparent);
   }
 
   &:active {

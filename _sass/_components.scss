@@ -34,6 +34,18 @@ ul.task-list input[type="checkbox"] {
   text-align: center;
 }
 
+.btn.btn-outline-primary {
+  border-color: var(--global-theme-color) !important;
+  color: var(--global-theme-color) !important;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--global-theme-color) !important;
+    background-color: color-mix(in srgb, var(--global-theme-color) 9%, transparent) !important;
+    color: var(--global-theme-color) !important;
+  }
+}
+
 // Card
 
 .card {

@@ -53,7 +53,7 @@
           color: var(--global-card-bg-color) !important;
 
           a {
-            color: white;
+            color: var(--global-hover-text-color);
 
             &:hover {
               text-decoration: none;
@@ -114,26 +114,51 @@
       }
 
       .links {
-        a.btn {
-          color: var(--global-text-color);
-          border: 1px solid var(--global-text-color);
-          padding-left: 1rem;
-          padding-right: 1rem;
-          padding-top: 0.25rem;
-          padding-bottom: 0.25rem;
-          margin-left: 0;
-          transition: all 0.2s ease;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.4rem;
+        margin: 0.35rem 0 0.5rem;
 
-          &:hover {
-            color: var(--global-theme-color);
-            border-color: var(--global-theme-color);
-            background-color: rgba(0, 0, 0, 0.03);
-            transform: translateY(-1px);
-          }
+        > .btn {
+          margin: 0;
         }
-        a.award.btn {
-          border-color: var(--global-highlight-color);
+      }
+
+      .scholar-citation {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        min-height: 2rem;
+        padding: 0.2rem 0.35rem 0.2rem 0.6rem;
+        border-radius: 1rem;
+        background-color: color-mix(in srgb, var(--global-theme-color) 9%, var(--global-bg-color));
+        color: var(--global-theme-color);
+        font-size: 0.75rem;
+        font-weight: 600;
+        line-height: 1.2;
+        white-space: nowrap;
+
+        &:hover,
+        &:focus-visible {
+          background-color: color-mix(in srgb, var(--global-theme-color) 16%, var(--global-bg-color));
+          text-decoration: none;
         }
+
+        &:focus-visible {
+          outline: 2px solid var(--global-theme-color);
+          outline-offset: 2px;
+        }
+      }
+
+      .scholar-citation-count {
+        min-width: 1.25rem;
+        padding: 0.2rem 0.35rem;
+        border-radius: 1rem;
+        background-color: var(--global-theme-color);
+        color: var(--global-hover-text-color);
+        font-variant-numeric: tabular-nums;
+        text-align: center;
       }
 
       .badges {

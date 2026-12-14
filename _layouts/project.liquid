@@ -1,0 +1,46 @@
+---
+layout: default
+---
+<div class="project-page">
+  <header class="project-header">
+    <p class="project-context">{{ page.project_context | escape }}</p>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="project-lead">{{ page.description | escape }}</p>
+    {% if page.project_people %}
+      <p class="project-people">{{ page.project_people | escape }}</p>
+    {% endif %}
+
+    <div class="project-actions">
+      {% if page.project_primary_link %}
+        <a
+          class="project-action{% if page.project_primary_link.emphasized != false %} project-action-primary{% endif %}"
+          href="{{ page.project_primary_link.url | escape }}"
+        >
+          {% if page.project_primary_link.icon %}
+            <i class="{{ page.project_primary_link.icon | escape }}" aria-hidden="true"></i>
+          {% endif %}
+          {{- page.project_primary_link.label | escape -}}
+        </a>
+      {% endif %}
+      {% if page.paper %}
+        <a class="project-action" href="{{ page.paper | escape }}" target="_blank" rel="noopener noreferrer">
+          <i class="fa-solid fa-file-lines" aria-hidden="true"></i> Paper
+        </a>
+      {% endif %}
+      {% if page.github %}
+        <a class="project-action" href="{{ page.github | escape }}" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-github" aria-hidden="true"></i> Code
+        </a>
+      {% endif %}
+      {% if page.model %}
+        <a class="project-action" href="{{ page.model | escape }}" target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true">🤗</span> Model weights
+        </a>
+      {% endif %}
+    </div>
+  </header>
+
+  <article class="project-article">
+    {{ content }}
+  </article>
+</div>

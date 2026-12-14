@@ -18,3 +18,11 @@ nav_order: 2
 {% bibliography %}
 
 </div>
+
+{% if site.enable_publication_badges.google_scholar and site.data.citations.metadata.last_updated %}
+
+  <p class="small text-muted mt-3">
+    Google Scholar citation counts checked
+    <time datetime="{{ site.data.citations.metadata.last_updated | date: '%Y-%m-%d' }}">{{ site.data.citations.metadata.last_updated | date: '%B %-d, %Y' }}</time>.
+  </p>
+{% endif %}

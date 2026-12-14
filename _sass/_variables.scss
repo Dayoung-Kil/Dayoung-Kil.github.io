@@ -19,10 +19,9 @@ $green-color-dark: #009f06 !default;
 $green-color-light: #ddffdd !default;
 $green-color-bright: #11d68b !default;
 
-// Pastel palette (custom for Dayoung's site — dusty blue)
-$pastel-mint: #6e85b7 !default;          // slate-blue pastel for light-mode accent (AA-friendly on white)
-$pastel-mint-light: #9bbcde !default;    // dark-mode accent — slightly more saturated powder blue for pop on near-black bg
-$pastel-mint-tint: rgba(110, 133, 183, 0.12); // subtle bg tint
+// Site accent colors
+$site-accent: #2d3c59 !default;
+$site-accent-on-dark: #99a6c9 !default;
 $purple-color: #b509ac !default;
 $light-purple-color: color.adjust($purple-color, $lightness: 25%);
 $pink-color: #f92080 !default;
@@ -39,7 +38,7 @@ $black-color: #000000 !default;
 
 // Theme colors
 
-$code-bg-color-light: rgba($pastel-mint, 0.09);
+$code-bg-color-light: rgba($site-accent, 0.09);
 $code-bg-color-dark: #2c3237 !default;
 
 // Font awesome location

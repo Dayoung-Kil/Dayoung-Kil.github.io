@@ -1,0 +1,309 @@
+.project-page {
+  --project-accent-text: color-mix(in srgb, var(--global-theme-color) 75%, var(--global-text-color));
+
+  padding-bottom: clamp(2rem, 6vw, 4rem);
+
+  .project-header {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: clamp(1.75rem, 6vw, 4rem) 0 clamp(1.75rem, 5vw, 3rem);
+    text-align: center;
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: clamp(2rem, 5.5vw, 3.2rem);
+      line-height: 1.12;
+      text-wrap: balance;
+    }
+  }
+
+  &:has(.project-cover) .project-header {
+    padding-bottom: clamp(1rem, 2.5vw, 1.25rem);
+  }
+
+  .project-context,
+  .project-people,
+  .project-note,
+  figcaption {
+    color: var(--global-text-color);
+    opacity: 0.75;
+    font-size: 0.9rem;
+  }
+
+  .project-context {
+    margin-bottom: 0.65rem;
+    font-weight: 600;
+  }
+
+  .project-lead {
+    max-width: 53ch;
+    margin: 0 auto;
+    font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .project-people {
+    margin: 0.8rem 0 0;
+  }
+
+  .project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    margin-top: 1.25rem;
+  }
+
+  .project-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.95rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 0.4rem;
+    color: var(--global-text-color);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--global-theme-color);
+      text-decoration: underline;
+    }
+  }
+
+  .project-action-primary,
+  .project-metrics {
+    background: color-mix(in srgb, var(--global-theme-color) 9%, var(--global-bg-color));
+  }
+
+  .project-action-primary {
+    border-color: var(--global-theme-color);
+  }
+
+  .project-article {
+    max-width: 48rem;
+    margin-inline: auto;
+
+    > h2 {
+      margin: clamp(2.3rem, 6vw, 3.4rem) 0 0.85rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--global-divider-color);
+      color: color-mix(in srgb, var(--global-theme-color) 45%, var(--global-text-color));
+      font-size: clamp(1.5rem, 4vw, 1.85rem);
+      letter-spacing: -0.02em;
+      text-transform: none;
+      scroll-margin-top: 5.5rem;
+
+      &:first-child {
+        margin-top: 0;
+      }
+    }
+
+    > h3 {
+      margin: 1.65rem 0 0.45rem;
+      padding-left: 0.65rem;
+      border-left: 2px solid var(--global-theme-color);
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+      text-transform: none;
+    }
+
+    p,
+    li {
+      line-height: 1.65;
+    }
+
+    > p,
+    > ol,
+    > ul {
+      max-width: 68ch;
+    }
+
+    strong {
+      color: var(--project-accent-text);
+      font-weight: 700;
+    }
+
+    ol,
+    ul {
+      padding-left: 1.35rem;
+    }
+
+    li + li {
+      margin-top: 0.35rem;
+    }
+
+    .project-step-list {
+      max-width: 68ch;
+
+      li + li {
+        margin-top: 0.75rem;
+      }
+
+      li::marker {
+        color: var(--project-accent-text);
+        font-weight: 600;
+      }
+
+      li > strong:first-child {
+        display: block;
+      }
+    }
+
+    .project-scoring {
+      h3 {
+        margin: 0.9rem 0 0.45rem;
+        color: var(--project-accent-text);
+        font-size: 1rem;
+        letter-spacing: normal;
+        text-transform: none;
+      }
+
+      .project-criteria-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.2rem 1.5rem;
+
+        li {
+          margin-top: 0;
+
+          &::marker {
+            color: var(--project-accent-text);
+          }
+        }
+
+        @media (max-width: 36rem) {
+          grid-template-columns: 1fr;
+        }
+      }
+    }
+  }
+
+  figure {
+    margin: 1.1rem 0 1.4rem;
+    text-align: center;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin-inline: auto;
+      border: 1px solid var(--global-divider-color);
+      border-radius: 0.45rem;
+    }
+
+    .project-figure-compact {
+      max-width: 35rem;
+    }
+
+    .project-figure-step {
+      max-width: 30rem;
+    }
+
+    figcaption {
+      margin-top: 0.55rem;
+      line-height: 1.45;
+    }
+  }
+
+  .project-comparison {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+
+    figure {
+      margin-top: 0;
+    }
+  }
+
+  .project-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.1rem 0.65rem;
+    padding: 1.15rem;
+    border-radius: 0.5rem;
+    text-align: center;
+
+    > div {
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: start;
+    }
+
+    dt {
+      font-size: 0.8rem;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    dd {
+      margin: 0 0 0.15rem;
+      color: var(--project-accent-text);
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .project-table {
+    overflow-x: auto;
+    margin: 1rem 0;
+
+    table {
+      width: 100%;
+    }
+
+    th,
+    td {
+      padding: 0.6rem 0.55rem;
+      border-bottom: 1px solid var(--global-divider-color);
+      font-size: 0.9rem;
+      line-height: 1.45;
+      vertical-align: top;
+    }
+
+    th {
+      background: color-mix(in srgb, var(--global-theme-color) 6%, var(--global-bg-color));
+    }
+  }
+
+  details {
+    margin: 0.9rem 0 1.15rem;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 0.4rem;
+
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    &[open] summary {
+      margin-bottom: 0.65rem;
+    }
+
+    > :last-child {
+      margin-bottom: 0.25rem;
+    }
+  }
+
+  .project-note {
+    margin-top: 1.65rem;
+  }
+
+  @media (max-width: 36rem) {
+    .project-comparison {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .project-metrics {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
