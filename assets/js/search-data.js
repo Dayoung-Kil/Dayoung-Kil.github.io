@@ -56,17 +56,17 @@ ninja.data = [{
           description: "",
           section: "News",},{id: "projects-face-out",
           title: 'Face Out',
-          description: "2021 · 🏆 Honorable Mention ×2 — a web app that blurs every face in a photo or video except the one you choose.",
+          description: "A web app that keeps one selected person visible while blurring everyone else in a photo or video.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/face-out/";
             },},{id: "projects-ai-generated-image-detection-on-edge",
           title: 'AI-Generated Image Detection on Edge',
-          description: "2026 · 🥈 LPCVC Track 3, 2nd Place — an on-device vision-language model that detects AI-generated images and explains why.",
+          description: "Our entry, SSUPER-AIGID, detects AI-generated images and explains its verdict entirely on a phone.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/lpcv-2026-aigid/";
             },},{id: "projects-lightweight-room-layout-estimation",
           title: 'Lightweight Room Layout Estimation',
-          description: "2022 · ICCAS — lightweight 3D room layout estimation from a single panorama.",
+          description: "A compact model that reconstructs the 3D layout of a room from a single panorama.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/room-layout-lightweight/";
             },},{id: "teachings-data-science-fundamentals",
