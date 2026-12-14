@@ -1,5 +1,6 @@
 ---
 layout: project
+toc: true
 title: Lightweight Room Layout Estimation
 description: A compact model that reconstructs the 3D layout of a room from a single panorama.
 img: assets/img/projects/room_layout.png
@@ -12,7 +13,9 @@ project_context: IEEE ICCAS · Busan, 2022
 project_people: Dayoung Kil and Seong-heum Kim · VIP Lab, Soongsil University
 ---
 
-{% include figure.liquid loading="eager" path="assets/img/projects/room_layout.png" class="project-figure-compact" alt="Room panorama and its reconstructed three-dimensional layout" caption="From one panorama to a 3D estimate of the room's walls, floor, and ceiling." %}
+<div class="room-layout-teaser">
+  {% include figure.liquid loading="eager" path="assets/img/projects/room_layout.png" width="1180" height="901" zoomable=true alt="Room panorama and its reconstructed three-dimensional layout" caption="From one panorama to a 3D estimate of the room's walls, floor, and ceiling." %}
+</div>
 
 ## Approach
 
@@ -24,7 +27,7 @@ HorizonNet's feature extractor is costly on embedded hardware. We kept its panor
 <details markdown="1">
 <summary>Backbone search space</summary>
 
-{% include figure.liquid path="assets/img/projects/room_layout_arch.png" alt="Factorized MnasNet search space for six inverted-residual blocks" zoomable=true caption="The search varied kernel size, stride, expansion ratio, repeat count, and output channels." %}
+{% include figure.liquid path="assets/img/projects/room_layout_arch.png" width="2368" height="862" alt="Factorized MnasNet search space for six inverted-residual blocks" zoomable=true caption="The search varied kernel size, stride, expansion ratio, repeat count, and output channels." %}
 
 </details>
 
@@ -34,7 +37,7 @@ The compact model uses **54% fewer parameters**, with a **2-point drop in 2D IoU
 
 We trained on Stanford2D3D and PanoContext and inspected 3D reconstructions on RICOH THETA Z1 panoramas.
 
-<div class="project-table" role="region" aria-label="Room layout results" tabindex="0" markdown="1">
+<div class="project-table room-layout-results" role="region" aria-label="Room layout results" tabindex="0" markdown="1">
 
 | Metric     | HorizonNet | MnasNet + GRU |
 | ---------- | ---------: | ------------: |

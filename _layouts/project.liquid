@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-<div class="project-page">
+<div class="project-page{% if page.toc == true %} project-page-with-toc{% endif %}">
   <header class="project-header">
     <p class="project-context">{{ page.project_context | escape }}</p>
     <h1>{{ page.title | escape }}</h1>
@@ -39,6 +39,15 @@ layout: default
       {% endif %}
     </div>
   </header>
+
+  {% if page.toc == true %}
+    <div class="project-toc-column">
+      <nav class="project-toc" aria-labelledby="project-toc-title">
+        <p id="project-toc-title">On this page</p>
+        {% toc %}
+      </nav>
+    </div>
+  {% endif %}
 
   <article class="project-article">
     {{ content }}

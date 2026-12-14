@@ -1,5 +1,6 @@
 ---
 layout: project
+toc: true
 title: AI-Generated Image Detection on Edge
 description: Our entry, SSUPER-AIGID, detects AI-generated images and explains its verdict entirely on a phone.
 img: assets/img/projects/lpcv_challenge.png
@@ -17,7 +18,7 @@ project_primary_link:
   emphasized: false
 ---
 
-{% include figure.liquid loading="eager" avoid_scaling=true cache_bust=true path="assets/img/projects/lpcvc2026/ai-detection-on-edge-2nd-place.png" class="project-cover" width="1774" height="887" zoomable=true alt="SSUPER-AIGID placed second in LPCVC 2026 Track 3 with a 0.725 score and 31.21 tokens per second on Snapdragon 8 Elite" caption="SSUPER-AIGID placed second in Track 3 (AI-Generated Image Detection) at the 2026 IEEE Low-Power Computer Vision Challenge." %}
+{% include figure.liquid loading="eager" avoid_scaling=true cache_bust=true path="assets/img/projects/lpcvc2026/ai-detection-on-edge-2nd-place.png" width="1774" height="887" zoomable=true alt="SSUPER-AIGID placed second in LPCVC 2026 Track 3 with a 0.725 score and 31.21 tokens per second on Snapdragon 8 Elite" caption="SSUPER-AIGID placed second in Track 3 (AI-Generated Image Detection) at the 2026 IEEE Low-Power Computer Vision Challenge." %}
 
 ## What the challenge asked for
 
@@ -26,7 +27,7 @@ LPCVC evaluates computer vision models on hardware with limited compute. The 202
 - **What to predict.** Give a real or AI-generated verdict, plus a score and written evidence for each of **eight forensic criteria**.
 - **Where it had to run.** The complete model had to run on a **Snapdragon 8 Elite** phone at **more than 15 tokens/s**.
 
-<details class="project-scoring" markdown="1">
+<details class="project-scoring no_toc_section" markdown="1">
 <summary>Forensic criteria and scoring</summary>
 
 ### Eight forensic criteria
@@ -55,18 +56,13 @@ The **detection score** checks the overall verdict. The **explanation score** gi
 
 ## Our approach
 
-<details markdown="1">
-<summary>View the full pipeline</summary>
-
 {% include figure.liquid loading="lazy" avoid_scaling=true cache_bust=true path="assets/img/projects/lpcvc2026/approach_pipeline_full.png" width="2172" height="724" zoomable=true alt="End-to-end pipeline from teacher annotation through four-phase LoRA training to Snapdragon deployment" caption="The SSUPER-AIGID pipeline connects teacher-generated annotations, four-phase LoRA fine-tuning, and two-pass inference on Snapdragon." %}
-
-</details>
 
 ### 1. Build training data with visual evidence
 
 To teach the model which visual clues support a verdict, we used **Qwen2.5-VL-7B** to annotate **89,263 images**. About half were real and half were AI-generated.
 
-{% include figure.liquid loading="lazy" avoid_scaling=true cache_bust=true path="assets/img/projects/lpcvc2026/01_training_data_visual_evidence.png" class="project-figure-step" width="640" height="635" zoomable=true alt="Real and AI-generated images go through three visual checks and one text synthesis pass to produce annotated training examples" caption="Qwen2.5-VL-7B combines three visual analyses with a text-only synthesis pass to produce criterion-level scores and written evidence." %}
+{% include figure.liquid loading="lazy" avoid_scaling=true cache_bust=true path="assets/img/projects/lpcvc2026/01_training_data_visual_evidence.png" width="640" height="635" zoomable=true alt="Real and AI-generated images go through three visual checks and one text synthesis pass to produce annotated training examples" caption="Qwen2.5-VL-7B combines three visual analyses with a text-only synthesis pass to produce criterion-level scores and written evidence." %}
 
 <div class="project-step-list" markdown="1">
 
@@ -93,7 +89,7 @@ During annotation, the teacher received a hint on known AI-generated images to h
 
 We fine-tuned **Qwen2-VL-2B** in four LoRA phases. Each adapter was merged into the model before the next phase.
 
-{% include figure.liquid loading="lazy" avoid_scaling=true cache_bust=true path="assets/img/projects/lpcvc2026/02_four_phase_lora_training.png" class="project-figure-step" width="797" height="635" zoomable=true alt="LoRA phases P1 through P4 train detection, prompt consistency, evidence, and JSON formatting before producing the merged model" caption="Sequential LoRA fine-tuning adapts Qwen2-VL-2B to detect artifacts, handle prompt variants, write evidence, and produce scored JSON." %}
+{% include figure.liquid loading="lazy" avoid_scaling=true cache_bust=true path="assets/img/projects/lpcvc2026/02_four_phase_lora_training.png" width="797" height="635" zoomable=true alt="LoRA phases P1 through P4 train detection, prompt consistency, evidence, and JSON formatting before producing the merged model" caption="Sequential LoRA fine-tuning adapts Qwen2-VL-2B to detect artifacts, handle prompt variants, write evidence, and produce scored JSON." %}
 
 <div class="project-step-list" markdown="1">
 
@@ -114,7 +110,7 @@ The **vision encoder stays frozen after P1**. The extra classification heads use
 
 We compressed the merged model and compiled it for the **Snapdragon 8 Elite NPU**.
 
-{% include figure.liquid loading="lazy" avoid_scaling=true cache_bust=true path="assets/img/projects/lpcvc2026/03_compile_for_snapdragon.png" class="project-figure-step" width="694" height="635" zoomable=true alt="The quantized components are exported through ONNX and compiled to QNN for two-pass inference on Snapdragon" caption="The vision encoder (W8A16) and language model (W4A16) are compiled into QNN graphs for two-pass inference on the Snapdragon 8 Elite NPU." %}
+{% include figure.liquid loading="lazy" avoid_scaling=true cache_bust=true path="assets/img/projects/lpcvc2026/03_compile_for_snapdragon.png" width="694" height="635" zoomable=true alt="The quantized components are exported through ONNX and compiled to QNN for two-pass inference on Snapdragon" caption="The vision encoder (W8A16) and language model (W4A16) are compiled into QNN graphs for two-pass inference on the Snapdragon 8 Elite NPU." %}
 
 <div class="project-step-list" markdown="1">
 

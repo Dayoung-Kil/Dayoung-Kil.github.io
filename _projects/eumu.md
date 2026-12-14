@@ -1,5 +1,6 @@
 ---
 layout: project
+toc: true
 title: Efficient Unified Multimodal Understanding
 description: One compact model that tags images, detects open-vocabulary objects, and writes captions by sharing visual features and refining predictions across tasks.
 img: assets/img/projects/eumu/teaser.png
@@ -18,7 +19,7 @@ project_primary_link:
   emphasized: false
 ---
 
-{% include figure.liquid loading="eager" avoid_scaling=true cache_bust=true path="assets/img/projects/eumu/teaser.png" class="project-cover" width="1774" height="887" zoomable=true alt="EUMU overview showing the MUMU challenge tasks, one shared model producing three outputs, and the first-place result" caption="EUMU combines image tagging, open-vocabulary detection, and captioning in one model; it ranked first in the MUMU Track." %}
+{% include figure.liquid loading="eager" avoid_scaling=true cache_bust=true path="assets/img/projects/eumu/teaser.png" width="1774" height="887" zoomable=true alt="EUMU overview showing the MUMU challenge tasks, one shared model producing three outputs, and the first-place result" caption="EUMU combines image tagging, open-vocabulary detection, and captioning in one model; it ranked first in the MUMU Track." %}
 
 ## The challenge
 
@@ -44,7 +45,7 @@ At the center of EUMU is one **frozen Florence-2-base** model. Its shared visual
 
 </div>
 
-{% include figure.liquid loading="lazy" avoid_scaling=true cache_bust=true path="assets/img/projects/eumu/pipeline.png" class="project-pipeline-image" width="2260" height="960" zoomable=true alt="EUMU end-to-end pipeline: train lightweight tagging heads on shared Florence-2 features, run prompt-based tasks with one frozen model, then refine detections, captions, and tags in sequence" caption="The shared backbone produces initial outputs; a directed refinement pass then uses caption cues for detection, detections for captioning, and both outputs for semantic tags." %}
+{% include figure.liquid loading="lazy" avoid_scaling=true cache_bust=true path="assets/img/projects/eumu/pipeline.png" width="2260" height="960" zoomable=true alt="EUMU end-to-end pipeline: train lightweight tagging heads on shared Florence-2 features, run prompt-based tasks with one frozen model, then refine detections, captions, and tags in sequence" caption="The shared backbone produces initial outputs; a directed refinement pass then uses caption cues for detection, detections for captioning, and both outputs for semantic tags." %}
 
 ### 1. Train only the tagging components
 
@@ -92,11 +93,11 @@ EUMU used **23.947 GFLOPs at 224 x 224** and met both resource limits. In separa
 
 <div class="project-table" role="region" aria-label="Official MUMU leaderboard scores by task" tabindex="0" markdown="1">
 
-| Task | Leaderboard score |
-| --- | ---: |
-| Multi-concept tagging | 27.1808 |
-| Open-vocabulary detection | 8.2151 |
-| Image captioning | 47.3354 |
+| Task                      | Leaderboard score |
+| ------------------------- | ----------------: |
+| Multi-concept tagging     |           27.1808 |
+| Open-vocabulary detection |            8.2151 |
+| Image captioning          |           47.3354 |
 
 </div>
 
