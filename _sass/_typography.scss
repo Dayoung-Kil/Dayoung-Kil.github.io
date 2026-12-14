@@ -213,7 +213,7 @@ tt {
     &::before {
       content: "";
       position: absolute;
-      inset-inline-start: calc(-1 * var(--timeline-inset));
+      inset-inline-start: -1.65rem;
       top: 1.13rem;
       width: 11px;
       height: 11px;
@@ -294,6 +294,10 @@ tt {
 
   @media (max-width: 575.98px) {
     --timeline-inset: 1.2rem;
+
+    .timeline-item::before {
+      inset-inline-start: -1.2rem;
+    }
   }
 
   @media (min-width: 576px) {
