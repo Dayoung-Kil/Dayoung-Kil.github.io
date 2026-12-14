@@ -80,6 +80,17 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
+.project-action-static {
+  cursor: default;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--global-divider-color);
+    color: var(--global-text-color);
+    text-decoration: none;
+  }
+}
+
 // Card
 
 .card {
