@@ -89,6 +89,10 @@
     max-width: 48rem;
     margin-inline: auto;
 
+    &:has(.project-pipeline-image) {
+      max-width: 60rem;
+    }
+
     > h2 {
       margin: clamp(2.3rem, 6vw, 3.4rem) 0 0.85rem;
       padding-top: 1rem;
@@ -152,6 +156,40 @@
 
       li > strong:first-child {
         display: block;
+      }
+    }
+
+    .project-task-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      max-width: 68ch;
+      margin: 1.25rem 0;
+
+      > div {
+        padding: 0.9rem 1rem;
+        border: 1px solid var(--global-divider-color);
+        border-top: 3px solid var(--global-theme-color);
+        border-radius: 0.45rem;
+        background: color-mix(in srgb, var(--global-theme-color) 5%, var(--global-bg-color));
+      }
+
+      strong,
+      span {
+        display: block;
+      }
+
+      strong {
+        margin-bottom: 0.3rem;
+      }
+
+      span {
+        font-size: 0.92rem;
+        line-height: 1.5;
+      }
+
+      @media (max-width: 36rem) {
+        grid-template-columns: 1fr;
       }
     }
 

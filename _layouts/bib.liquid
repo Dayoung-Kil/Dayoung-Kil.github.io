@@ -239,7 +239,14 @@
         <a href="{{ entry.video }}" class="{{ link_style }}">Video</a>
       {% endif %}
       {% if entry.blog %}
-        <a href="{{ entry.blog }}" class="{{ link_style }}">Blog</a>
+        {% assign blog_prefix = entry.blog | slice: 0, 10 %}
+        {% if blog_prefix == '/projects/' %}
+          <a href="{{ entry.blog | relative_url }}" class="{{ link_style }}">
+            <i class="fa-solid fa-diagram-project mr-1" aria-hidden="true"></i> Project Page
+          </a>
+        {% else %}
+          <a href="{{ entry.blog }}" class="{{ link_style }}">Blog</a>
+        {% endif %}
       {% endif %}
       {% if entry.code %}
         <a href="{{ entry.code }}" class="{{ link_style }}"><i class="fa-brands fa-github mr-1" aria-hidden="true"></i> GitHub</a>
@@ -261,15 +268,26 @@
       {% if entry.website %}
         <a href="{{ entry.website }}" class="{{ link_style }}">Website</a>
       {% endif %}
-      {% assign scholar_user = site.data.socials.scholar_userid %}
-      {% if site.enable_publication_badges.google_scholar and scholar_user and entry.google_scholar_id %}
-        {% assign scholar_article = entry.google_scholar_id | split: ':' | last %}
-        {% assign scholar_key = scholar_user | append: ':' | append: scholar_article %}
-        {% assign citation_record = site.data.citations.papers[scholar_key] | default: site.data.citations.papers[scholar_article] %}
+      {% assign scholar_url = null %}
+      {% assign citation_record = null %}
+      {% if site.enable_publication_badges.google_scholar and entry.hide_scholar != 'true' %}
+        {% assign scholar_user = site.data.socials.scholar_userid %}
+        {% if scholar_user and entry.google_scholar_id %}
+          {% assign scholar_article = entry.google_scholar_id | split: ':' | last %}
+          {% assign scholar_key = scholar_user | append: ':' | append: scholar_article %}
+          {% assign citation_record = site.data.citations.papers[scholar_key] | default: site.data.citations.papers[scholar_article] %}
+          {% assign scholar_label = 'Google Scholar' %}
+          {% capture scholar_url %}https://scholar.google.com/citations?view_op=view_citation&hl=en&user={{ scholar_user | url_encode }}&citation_for_view={{ scholar_key | url_encode }}{% endcapture %}
+        {% elsif entry.arxiv %}
+          {% assign scholar_label = 'Search for this paper on Google Scholar' %}
+          {% capture scholar_url %}https://scholar.google.com/scholar?hl=en&q={{ entry.title | url_encode }}{% endcapture %}
+        {% endif %}
+      {% endif %}
+      {% if scholar_url %}
         <a
           class="scholar-citation"
-          href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user={{ scholar_user | url_encode }}&amp;citation_for_view={{ scholar_key | url_encode }}"
-          aria-label="Google Scholar{% if citation_record.citations != nil %}, {{ citation_record.citations }} citations{% endif %}"
+          href="{{ scholar_url | strip | escape }}"
+          aria-label="{{ scholar_label }}{% if citation_record.citations != null %}, {{ citation_record.citations }} citations{% endif %}"
           {% if citation_record.citations != null and site.data.citations.metadata.last_updated %}
             title="Citation count checked {{ site.data.citations.metadata.last_updated | date: '%B %-d, %Y' }}"
           {% endif %}

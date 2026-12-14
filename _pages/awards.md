@@ -22,7 +22,8 @@ nav_order: 4
         <a class="btn btn-sm btn-outline-primary me-1" href="https://www.codabench.org/competitions/17842/#/results-tab" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-ranking-star me-1"></i> Leaderboard</a>
         <a class="btn btn-sm btn-outline-primary me-1" href="https://arxiv.org/abs/2609.19451" target="_blank" rel="noopener noreferrer"><i class="ai ai-arxiv me-1"></i> Paper</a>
         <a class="btn btn-sm btn-outline-primary me-1" href="https://github.com/Dayoung-Kil/EUMU" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github me-1"></i> Code</a>
-        <a class="btn btn-sm btn-outline-primary" href="https://huggingface.co/Dayoung-space/EUMU" target="_blank" rel="noopener noreferrer">&#129303; Weights</a>
+        <a class="btn btn-sm btn-outline-primary me-1" href="https://huggingface.co/Dayoung-space/EUMU" target="_blank" rel="noopener noreferrer">&#129303; Weights</a>
+        <a class="btn btn-sm btn-outline-primary" href="{{ '/projects/eumu/' | relative_url }}"><i class="fa-solid fa-diagram-project me-1"></i> Project Page</a>
       </div>
     </div>
 
