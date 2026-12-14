@@ -17,13 +17,13 @@ nav_order: 4
       <div class="timeline-subtitle">8th Large-scale Video Object Segmentation (LSVOS) Challenge &middot; <em>EUMU</em></div>
       <div class="timeline-meta">ECCV 2026 &middot; Organized by Fudan University, SUFE, and Transsion</div>
       <div class="timeline-date">2026.09.03</div>
-      <div class="mt-2">
-        <a class="btn btn-sm btn-outline-primary me-1" href="https://lsvos.github.io/mumu" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-trophy me-1"></i> Challenge</a>
-        <a class="btn btn-sm btn-outline-primary me-1" href="https://www.codabench.org/competitions/17842/#/results-tab" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-ranking-star me-1"></i> Leaderboard</a>
-        <a class="btn btn-sm btn-outline-primary me-1" href="https://arxiv.org/abs/2609.19451" target="_blank" rel="noopener noreferrer"><i class="ai ai-arxiv me-1"></i> Paper</a>
-        <a class="btn btn-sm btn-outline-primary me-1" href="https://github.com/Dayoung-Kil/EUMU" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github me-1"></i> Code</a>
-        <a class="btn btn-sm btn-outline-primary me-1" href="https://huggingface.co/Dayoung-space/EUMU" target="_blank" rel="noopener noreferrer">&#129303; Weights</a>
-        <a class="btn btn-sm btn-outline-primary" href="{{ '/projects/eumu/' | relative_url }}"><i class="fa-solid fa-diagram-project me-1"></i> Project Page</a>
+      <div class="action-links mt-2">
+        <a class="project-action" href="https://lsvos.github.io/mumu" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-trophy"></i> Challenge</a>
+        <a class="project-action" href="https://www.codabench.org/competitions/17842/#/results-tab" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-ranking-star"></i> Leaderboard</a>
+        <a class="project-action" href="https://arxiv.org/abs/2609.19451" target="_blank" rel="noopener noreferrer"><i class="ai ai-arxiv"></i> Paper</a>
+        <a class="project-action" href="https://github.com/Dayoung-Kil/EUMU" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Code</a>
+        <a class="project-action" href="https://huggingface.co/Dayoung-space/EUMU" target="_blank" rel="noopener noreferrer">&#129303; Weights</a>
+        <a class="project-action" href="{{ '/projects/eumu/' | relative_url }}"><i class="fa-solid fa-diagram-project"></i> Project Page</a>
       </div>
     </div>
 
@@ -32,14 +32,15 @@ nav_order: 4
       <div class="timeline-subtitle">2026 IEEE Low-Power Computer Vision Challenge &middot; Team <em>SSUPER_POWER</em></div>
       <div class="timeline-meta">ECV Workshop at CVPR 2026, Denver, CO &middot; Sponsored by Qualcomm</div>
       <div class="timeline-date">2026.06.04</div>
-      <div class="mt-2">
-        <a class="btn btn-sm btn-outline-primary me-1" href="https://lpcv.ai/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-trophy me-1"></i> Challenge</a>
-        <a class="btn btn-sm btn-outline-primary me-1" href="https://lpcv.ai/2026LPCVC/winners/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-ranking-star me-1"></i> Results</a>
-        <a class="btn btn-sm btn-outline-primary me-1" href="https://github.com/LPCV-SSUPER-POWER/Track3-AI-Generated-Images-Detection" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github me-1"></i> Code</a>
-        <a class="btn btn-sm btn-outline-primary me-1" href="https://huggingface.co/Dayoung-space/SSUPER-AIGID" target="_blank" rel="noopener noreferrer">&#129303; Weights</a>
-        <a class="btn btn-sm btn-outline-primary" href="{{ '/projects/lpcv-2026-aigid/' | relative_url }}"><i class="fa-solid fa-diagram-project me-1"></i> Project Page</a>
+      <div class="action-links mt-2">
+        <a class="project-action" href="https://lpcv.ai/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-trophy"></i> Challenge</a>
+        <a class="project-action" href="https://lpcv.ai/2026LPCVC/winners/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-ranking-star"></i> Results</a>
+        <a class="project-action" href="https://github.com/LPCV-SSUPER-POWER/Track3-AI-Generated-Images-Detection" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Code</a>
+        <a class="project-action" href="https://huggingface.co/Dayoung-space/SSUPER-AIGID" target="_blank" rel="noopener noreferrer">&#129303; Weights</a>
+        <a class="project-action" href="{{ '/projects/lpcv-2026-aigid/' | relative_url }}"><i class="fa-solid fa-diagram-project"></i> Project Page</a>
       </div>
     </div>
+
   </div>
 
   <div class="timeline-group">
@@ -54,6 +55,7 @@ nav_order: 4
         {% include figure.liquid loading="lazy" path="assets/img/awards/2025_ministry_award.jpg" class="img-fluid rounded z-depth-1" zoomable=true alt="2025 자율주행 AI 챌린지 시상식" caption="2025 자율주행 AI 챌린지 시상식 · 엘타워 엘론홀 (2025.11.14)" %}
       </div>
     </div>
+
   </div>
 
   <div class="timeline-group">
@@ -68,6 +70,7 @@ nav_order: 4
         {% include figure.liquid loading="lazy" path="assets/img/awards/2024_iitp_award.jpg" class="img-fluid rounded z-depth-1" zoomable=true alt="2024 자율주행 인공지능 챌린지 시상식" caption="2024년 자율주행 인공지능 챌린지 시상식 · ETRI 국제회의장 (2024.11.19)" %}
       </div>
     </div>
+
   </div>
 
   <div class="timeline-group">
@@ -85,7 +88,7 @@ nav_order: 4
       <div class="timeline-subtitle">AI융합 경진대회</div>
       <div class="timeline-meta">주관: 숭실대학교 AI융합학부</div>
       <div class="timeline-date">2021.11.12</div>
-      <div class="mt-2"><a class="btn btn-sm btn-outline-primary" href="{{ '/projects/face-out/' | relative_url }}"><i class="fa-solid fa-diagram-project me-1"></i> Project Page</a></div>
+      <div class="action-links mt-2"><a class="project-action" href="{{ '/projects/face-out/' | relative_url }}"><i class="fa-solid fa-diagram-project"></i> Project Page</a></div>
     </div>
 
     <div class="timeline-item">
@@ -93,7 +96,7 @@ nav_order: 4
       <div class="timeline-subtitle">제11회 숭실 캡스톤디자인 경진대회</div>
       <div class="timeline-meta">주관: 숭실대학교</div>
       <div class="timeline-date">2021.09.28</div>
-      <div class="mt-2"><a class="btn btn-sm btn-outline-primary" href="{{ '/projects/face-out/' | relative_url }}"><i class="fa-solid fa-diagram-project me-1"></i> Project Page</a></div>
+      <div class="action-links mt-2"><a class="project-action" href="{{ '/projects/face-out/' | relative_url }}"><i class="fa-solid fa-diagram-project"></i> Project Page</a></div>
     </div>
 
     <div class="timeline-item">
@@ -102,6 +105,7 @@ nav_order: 4
       <div class="timeline-meta">주관: 숭실대학교 AI모빌리티사업단</div>
       <div class="timeline-date">2021.02.08</div>
     </div>
+
   </div>
 
 </div>

@@ -190,27 +190,27 @@
     </div>
 
     <!-- Links/Buttons -->
-    <div class="links">
-      {% assign link_style = 'btn btn-sm btn-outline-primary' %}
+    <div class="links action-links">
+      {% assign link_style = 'project-action' %}
       {% if entry.award %}
         <a class="award {{ link_style }}" role="button">
           {%- if entry.award_name %}{{ entry.award_name }}{% else %}Awarded{% endif -%}
         </a>
       {% endif %}
       {% if entry.abstract %}
-        <button type="button" class="abstract {{ link_style }}"><i class="fa-solid fa-align-left mr-1" aria-hidden="true"></i> Abs</button>
+        <button type="button" class="abstract {{ link_style }}"><i class="fa-solid fa-align-left" aria-hidden="true"></i> Abs</button>
       {% endif %}
       {% if entry.doi %}
         <a href="https://doi.org/{{ entry.doi }}" class="{{ link_style }}">DOI</a>
       {% endif %}
       {% if entry.arxiv %}
-        <a href="https://arxiv.org/abs/{{ entry.arxiv }}" class="{{ link_style }}"><i class="ai ai-arxiv mr-1" aria-hidden="true"></i> arXiv</a>
+        <a href="https://arxiv.org/abs/{{ entry.arxiv }}" class="{{ link_style }}"><i class="ai ai-arxiv" aria-hidden="true"></i> arXiv</a>
       {% endif %}
       {% if entry.hal %}
         <a href="https://hal.science/{{ entry.hal }}" class="{{ link_style }}">HAL</a>
       {% endif %}
       {% if entry.bibtex_show %}
-        <button type="button" class="bibtex {{ link_style }}"><i class="fa-solid fa-quote-right mr-1" aria-hidden="true"></i> Bib</button>
+        <button type="button" class="bibtex {{ link_style }}"><i class="fa-solid fa-quote-right" aria-hidden="true"></i> Bib</button>
       {% endif %}
       {% if entry.html %}
         {% if entry.html contains '://' %}
@@ -239,13 +239,13 @@
         <a href="{{ entry.video }}" class="{{ link_style }}">Video</a>
       {% endif %}
       {% if entry.code %}
-        <a href="{{ entry.code }}" class="{{ link_style }}"><i class="fa-brands fa-github mr-1" aria-hidden="true"></i> GitHub</a>
+        <a href="{{ entry.code }}" class="{{ link_style }}"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
       {% endif %}
       {% if entry.blog %}
         {% assign blog_prefix = entry.blog | slice: 0, 10 %}
         {% if blog_prefix == '/projects/' %}
           <a href="{{ entry.blog | relative_url }}" class="{{ link_style }}">
-            <i class="fa-solid fa-diagram-project mr-1" aria-hidden="true"></i> Project Page
+            <i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Project Page
           </a>
         {% else %}
           <a href="{{ entry.blog }}" class="{{ link_style }}">Blog</a>
@@ -285,7 +285,7 @@
       {% endif %}
       {% if scholar_url %}
         <a
-          class="scholar-citation"
+          class="project-action"
           href="{{ scholar_url | strip | escape }}"
           aria-label="{{ scholar_label }}{% if citation_record.citations != null %}, {{ citation_record.citations }} citations{% endif %}"
           {% if citation_record.citations != null and site.data.citations.metadata.last_updated %}

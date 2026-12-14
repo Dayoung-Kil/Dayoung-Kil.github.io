@@ -55,24 +55,14 @@
     margin-top: 1.25rem;
   }
 
-  .project-action {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.35rem;
-    min-height: 1.75rem;
-    padding: 0.15rem 0.4rem;
-    border: 1px solid var(--global-divider-color);
-    border-radius: 0.4rem;
-    color: var(--global-text-color);
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-decoration: none;
+  .project-demo {
+    .project-comparison {
+      margin-bottom: 0.35rem;
+    }
 
-    &:hover,
-    &:focus-visible {
-      border-color: var(--global-theme-color);
-      text-decoration: underline;
+    .project-demo-prompt {
+      margin: 0;
+      text-align: center;
     }
   }
 

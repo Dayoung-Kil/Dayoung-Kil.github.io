@@ -8,19 +8,18 @@ category: 2021
 type: award
 github: https://github.com/2021-1-SSU-CapstoneDesign/Face-Out
 project_context: Soongsil University Capstone Design · 2021
-project_primary_link:
-  label: See the demo
-  url: "#demo"
 ---
 
-## Demo
+## Demo {#demo}
 
-<div class="project-comparison">
-  {% include figure.liquid loading="eager" avoid_scaling=true path="assets/img/projects/face_out_demo_in.gif" alt="Original video clip with several visible faces" caption="Original video" %}
-  {% include figure.liquid loading="eager" avoid_scaling=true path="assets/img/projects/face_out_demo_out.gif" alt="The same video with all faces except the selected person's blurred" caption="Processed video" %}
+<div class="project-demo">
+  <div class="project-comparison">
+    {% include figure.liquid loading="eager" avoid_scaling=true path="assets/img/projects/face_out_demo_in.gif" alt="Original video clip with several visible faces" caption="Original video" %}
+    {% include figure.liquid loading="eager" avoid_scaling=true path="assets/img/projects/face_out_demo_out.gif" alt="The same video with all faces except the selected person's blurred" caption="Processed video" %}
+  </div>
+
+  <p class="project-demo-prompt"><strong>Prompt</strong> Show only Dayoung.</p>
 </div>
-
-The demo shows how Face Out keeps the **selected person visible** while blurring the other detected faces.
 
 ## How it works
 
