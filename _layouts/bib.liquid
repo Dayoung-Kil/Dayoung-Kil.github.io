@@ -238,6 +238,9 @@
       {% elsif entry.video %}
         <a href="{{ entry.video }}" class="{{ link_style }}">Video</a>
       {% endif %}
+      {% if entry.code %}
+        <a href="{{ entry.code }}" class="{{ link_style }}"><i class="fa-brands fa-github mr-1" aria-hidden="true"></i> GitHub</a>
+      {% endif %}
       {% if entry.blog %}
         {% assign blog_prefix = entry.blog | slice: 0, 10 %}
         {% if blog_prefix == '/projects/' %}
@@ -247,9 +250,6 @@
         {% else %}
           <a href="{{ entry.blog }}" class="{{ link_style }}">Blog</a>
         {% endif %}
-      {% endif %}
-      {% if entry.code %}
-        <a href="{{ entry.code }}" class="{{ link_style }}"><i class="fa-brands fa-github mr-1" aria-hidden="true"></i> GitHub</a>
       {% endif %}
       {% if entry.poster %}
         {% if entry.poster contains '://' %}

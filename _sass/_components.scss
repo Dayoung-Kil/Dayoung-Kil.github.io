@@ -46,6 +46,20 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
+.publications .links > .btn,
+.publications ol.bibliography li .scholar-citation,
+.timeline .btn.btn-sm,
+.project-page .project-action {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.75rem;
+  min-height: 1.75rem;
+  padding: 0 0.4rem;
+  line-height: 1;
+}
+
 // Card
 
 .card {
