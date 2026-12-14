@@ -10,9 +10,6 @@ github: https://github.com/Dayoung-Kil/Lightweight-Deep-Learning-for-Room-Layout
 paper: https://ieeexplore.ieee.org/document/10003901
 project_context: IEEE ICCAS · Busan, 2022
 project_people: Dayoung Kil and Seong-heum Kim · VIP Lab, Soongsil University
-project_primary_link:
-  label: See the results
-  url: "#results"
 ---
 
 {% include figure.liquid loading="eager" path="assets/img/projects/room_layout.png" class="project-figure-compact" alt="Room panorama and its reconstructed three-dimensional layout" caption="From one panorama to a 3D estimate of the room's walls, floor, and ceiling." %}
