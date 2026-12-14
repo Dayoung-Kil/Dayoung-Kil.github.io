@@ -9,7 +9,7 @@ profile:
   image: prof_pic.jpg
   image_circular: true
   role: Ph.D. Student
-  email: dayoung@soongsil.ac.kr
+  email: dayoungkil@soongsil.ac.kr
   more_info: >
     <p class="contact">Seoul, Republic of Korea</p>
 

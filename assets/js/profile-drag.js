@@ -86,8 +86,25 @@
       return false;
     }
 
+    function isProfileImageTarget(el) {
+      while (el && el !== profile) {
+        if (el.tagName === 'IMG') return true;
+        el = el.parentElement;
+      }
+      return false;
+    }
+
+    profile.querySelectorAll('.profile-contact-links a, .profile-contact-links button').forEach(function (control) {
+      control.addEventListener('mousedown', function (event) {
+        event.stopPropagation();
+      });
+      control.addEventListener('touchstart', function (event) {
+        event.stopPropagation();
+      });
+    });
+
     function onPointerDown(clientX, clientY, target) {
-      if (isInteractiveTarget(target)) return false;
+      if (isInteractiveTarget(target) || !isProfileImageTarget(target)) return false;
       isDragging = true;
       startMouseX = clientX;
       startMouseY = clientY;
