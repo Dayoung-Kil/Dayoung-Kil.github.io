@@ -1,26 +1,24 @@
 ---
 layout: about
-title: about
+title: About
 permalink: /
-subtitle: Ph.D. Student, Visual Intelligence and Platform (VIP) Lab, Soongsil University
+subtitle: Ph.D. student · Machine Intelligence Lab, Soongsil University
 
 profile:
   align: right
   image: prof_pic.jpg
   image_circular: true
+  role: Ph.D. Student
+  email: dayoung@soongsil.ac.kr
   more_info: >
-    <p class="role">Ph.D. Student</p>
-    <p class="aff">Graduate School of Soongsil University</p>
-    <p class="bio">Research on hardware-efficient AI &amp; large vision-language models.</p>
     <p class="contact">Seoul, Republic of Korea</p>
-    <p class="contact">dayoungkil (at) soongsil.ac.kr</p>
 
 selected_papers: true
-social: true
+social: false
 
 announcements:
   enabled: true
-  scrollable: true
+  scrollable: false
   limit: 5
 
 latest_posts:
@@ -29,16 +27,14 @@ latest_posts:
   limit: 3
 ---
 
-I am **Dayoung Kil**, a Ph.D. Student at Soongsil University's Graduate School, affiliated with the **Visual Intelligence and Platform (VIP) Lab** under the supervision of Prof. Seong-heum Kim.
+My research focuses on **efficient computer vision and multimodal learning**. As these models grow, their compute and memory demands make them harder to deploy on resource-constrained devices. I study **channel pruning**, **token pruning**, and **KV caching** to reduce inference costs. My goal is to make these models practical to deploy while preserving their ability to understand and reason across modalities.
 
-My research lies at the intersection of **computer vision** and **efficient deep learning**, with a focus on making large-scale vision and multimodal systems tractable under realistic compute budgets. I am currently working on **token pruning and efficient inference for Large Vision-Language Models (LVLMs)** and multimodal LLMs — building on earlier work in **structured network pruning** and **lightweight architectures** for visual perception.
+Another focus of my research is **AI-generated image detection**. The pace of change in image generation and the ways images are shared online make reliable detection difficult. I aim to develop detectors that **generalize across generators** and remain reliable as images circulate online.
 
-Broadly, I am driven by questions at the **accuracy–compute frontier**: how far can we push the efficiency of modern vision-language systems without trading away their capability?
-
-## Research Interests
-
-- Large Vision-Language Models (LVLMs) & Multimodal LLMs
-- Token pruning and efficient inference for transformers
-- Structured network pruning & model compression
-- Hardware-efficient deep learning
-- Computer vision
+<section class="home-research" aria-labelledby="research-interests">
+  <h2 id="research-interests">Research interests</h2>
+  <ul>
+    <li><strong>Efficient multimodal models</strong><span>Channel pruning, token pruning, KV caching, and low-bit quantization for resource-constrained inference</span></li>
+    <li><strong>AI-generated image detection</strong><span>Generalization to unseen generators and robustness to online sharing</span></li>
+  </ul>
+</section>

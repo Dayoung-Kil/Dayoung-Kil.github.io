@@ -5,27 +5,28 @@
 {% assign publication_years = entries | group_by_exp: 'entry', 'entry.releaseDate | default: entry.date | slice: 0, 4' %}
 <div class="card-text font-weight-light cv-year-groups">
   {% for year_group in publication_years %}
-    <section class="cv-year-group">
+    <section class="cv-year-group cv-dated-row">
       {% if year_group.name != '' %}
-        <h4 class="cv-year-heading">{{ year_group.name }}</h4>
+        <h4 class="cv-year-label">{{ year_group.name }}</h4>
       {% endif %}
-      <ul class="list-group list-group-flush">
+      <ul class="list-group list-group-flush cv-dated-content">
         {% for entry in year_group.items %}
           <li class="list-group-item">
-            <h6 class="title font-weight-bold">
+            <h5 class="title">
               {% if entry.url %}
                 <a href="{{ entry.url }}">{{ entry.title | default: entry.name }}</a>
               {% else %}
                 {{ entry.title | default: entry.name }}
               {% endif %}
-            </h6>
-            {% if entry.publisher %}
-              <p class="cv-entry-meta text-muted">
-                <em>{{ entry.publisher }}</em>
+            </h5>
+            {% assign venue = entry.short_venue | default: entry.publisher %}
+            {% if venue %}
+              <p class="cv-entry-meta">
+                {{ venue }}
+                {% if year_group.name != '' %}
+                  {% unless venue contains year_group.name %}{{ year_group.name }}{% endunless %}
+                {% endif %}
               </p>
-            {% endif %}
-            {% if entry.summary %}
-              <p class="pub-summary text-muted">{{ entry.summary | markdownify | remove: '<p>' | remove: '</p>' }}</p>
             {% endif %}
           </li>
         {% endfor %}

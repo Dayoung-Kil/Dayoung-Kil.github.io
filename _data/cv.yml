@@ -1,10 +1,13 @@
 cv:
   name: Dayoung Kil
-  label: Ph.D. Student
+  label: Ph.D. student · Machine Intelligence Lab, Soongsil University
   email: dayoungkil@soongsil.ac.kr
   location: Seoul, Republic of Korea
   image: ""
-  summary: "Ph.D. Student at the Visual Intelligence and Platform (VIP) Lab, Soongsil University, working under Prof. Seong-heum Kim. My research centers on hardware-efficient artificial intelligence — developing deep learning models that remain performant under real-world compute and latency constraints, with current emphasis on token pruning and efficient inference for large vision-language models (LVLMs) and multimodal LLMs."
+  summary: |-
+    **Efficient computer vision and multimodal learning.** I study channel pruning, token pruning, KV caching, and low-bit quantization to make vision and vision-language models practical on resource-constrained devices.
+
+    **AI-generated image detection.** I develop detectors that generalize to unfamiliar image generators and remain reliable as images are processed and shared online.
 
   social_networks:
     - network: GitHub
@@ -38,6 +41,8 @@ cv:
         studyType: B.S.
         start_date: 2018-03
         end_date: 2022-02
+        advisor: "Advisor: Prof. Seong-heum Kim"
+        lab: Visual Intelligence and Platform Lab
 
     Publications:
       - title: One-Cycle Structured Pruning via Stability-Driven Subnetwork Search
@@ -48,6 +53,7 @@ cv:
           - Jaesik Park
           - Seong-heum Kim
         publisher: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)
+        short_venue: WACV
         releaseDate: 2026
         url: https://arxiv.org/abs/2501.13439
         summary: Combines pre-training, structured pruning, and fine-tuning in a single training cycle.
@@ -58,6 +64,7 @@ cv:
           - Dayoung Kil
           - Seong-heum Kim
         publisher: 24th International Conference on Control, Automation and Systems (ICCAS)
+        short_venue: ICCAS
         releaseDate: 2024-10-29
         url: https://ieeexplore.ieee.org/document/10773379
         summary: Introduces structured pruning for hybrid CNN–transformer networks.
@@ -68,6 +75,7 @@ cv:
           - Dayoung Kil
           - Seong-heum Kim
         publisher: Electronics (MDPI), 11(6), 945
+        short_venue: Electronics
         releaseDate: 2022-02-23
         url: https://www.mdpi.com/2079-9292/11/6/945
         summary: Surveys efficient neural network architectures and hardware acceleration.
@@ -77,6 +85,7 @@ cv:
           - Dayoung Kil
           - Seong-heum Kim
         publisher: 22nd International Conference on Control, Automation and Systems (ICCAS)
+        short_venue: ICCAS
         releaseDate: 2022-11-27
         url: https://ieeexplore.ieee.org/document/10003901
         summary: Reduces room layout estimation model size while maintaining competitive accuracy.
@@ -86,6 +95,7 @@ cv:
           - Dayoung Kil
           - Seong-heum Kim
         publisher: Journal of Institute of Control, Robotics and Systems (KCI), 28(10)
+        short_venue: Journal of Institute of Control, Robotics and Systems
         releaseDate: 2022-10
         url: https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002884719
         summary: Presents a lightweight model for room layout estimation from panoramic images.
@@ -93,43 +103,59 @@ cv:
     Awards:
       - title: MUMU Track, 1st Place &mdash; Mobile Unified Multimodal Understanding
         date: 2026-09-03
-        awarder: 8th Large-scale Video Object Segmentation (LSVOS) Challenge, ECCV 2026 (organized by Fudan University / SUFE / Transsion)
+        awarder: LSVOS Challenge · ECCV 2026
 
       - title: Track 3, 2nd Place &mdash; AI Generated Images Detection
         date: 2026-06-04
-        awarder: 2026 IEEE Low-Power Computer Vision Challenge (ECV Workshop at CVPR 2026, Denver, CO; sponsored by Qualcomm)
+        awarder: IEEE Low-Power Computer Vision Challenge · CVPR 2026
 
       - title: 부총리 겸 과학기술정보통신부 장관상 &mdash; 시멘틱 세그멘테이션
         date: 2025-11-14
-        awarder: 과학기술정보통신부 (주관 ETRI / IITP / KADIF)
+        awarder: 2025 자율주행 인공지능 챌린지
 
       - title: 최우수상 (IITP 원장상) &mdash; 차량용 객체복합 상태 인식
         date: 2024-11-19
-        awarder: 과학기술정보통신부 (주관 ETRI / IITP / KADIF / 자율주행 DNA 기술포럼)
+        awarder: 제1회 자율주행 인공지능 챌린지
 
       - title: 우수논문상 &mdash; 단일 파노라마 이미지 기반 실내 공간 레이아웃 경량화
         date: 2021-11-12
-        awarder: 숭실대학교 AI융합학부
+        awarder: 졸업논문발표회 · 숭실대학교 AI융합학부
 
       - title: 장려상 &mdash; Face Out
         date: 2021-11-12
-        awarder: 숭실대학교 AI융합학부
+        awarder: AI융합 경진대회 · 숭실대학교 AI융합학부
 
       - title: 장려상 &mdash; Face Out
         date: 2021-09-28
-        awarder: 숭실대학교
+        awarder: 제11회 숭실 캡스톤디자인 경진대회
 
       - title: 우수상 &mdash; 코딩 경진대회
         date: 2021-02-08
-        awarder: 숭실대학교 AI모빌리티사업단
+        awarder: 숭실 A3+ STAR 코딩 경진대회
 
     Patents:
       - year: "2026"
-        bullet: "<span class='patent'><strong>Inference-Aware Pruning and Query-Guided Reclamation-Based Token Compression System and Method for Vision-Language Models</strong><br><span class='meta text-muted'>추론 인식 프루닝 및 질의 유도 복원을 이용한 시각-언어 모델 추론 시스템 및 방법<br>Patent Application No. 10-2026-0101880 (KR) &middot; Filed 2026 &middot; Dayoung Kil, Seong-heum Kim</span></span>"
+        title: 추론 인식 프루닝 및 질의 유도 복원을 이용한 시각-언어 모델 추론 시스템 및 방법
+        title_en: Inference-Aware Pruning and Query-Guided Reclamation-Based Token Compression System and Method for Vision-Language Models
+        kind: Patent Application
+        number: 10-2026-0101880
+        jurisdiction: KR
+        status: Granted
+        inventors: Dayoung Kil, Seong-heum Kim
       - year: "2026"
-        bullet: "<span class='patent'><strong>Pruning Method for One-cycle-based Neural Network Model and Computing Device for Performing Same</strong><br><span class='meta text-muted'>원 사이클 기반의 신경망 모델의 가지치기 방법 및 이를 수행하기 위한 컴퓨팅 장치<br>Patent Application No. 10-2026-0081765 (KR) &middot; Filed 2026 &middot; Dayoung Kil, Seong-heum Kim</span></span>"
+        title: 원 사이클 기반의 신경망 모델의 가지치기 방법 및 이를 수행하기 위한 컴퓨팅 장치
+        title_en: Pruning Method for One-cycle-based Neural Network Model and Computing Device for Performing Same
+        kind: Korean Patent No.
+        number: 10-3032112
+        application_number: 10-2026-0081765
+        jurisdiction: KR
+        inventors: Dayoung Kil, Seong-heum Kim
       - year: "2022"
-        bullet: "<span class='patent'><strong>Lightweight Deep Learning for Room Layout Estimation with a Single Panoramic Input</strong><br><span class='meta text-muted'>단일 파노라마 입력의 실내 공간 레이아웃 복원 모델 경량화<br>Software Registration No. C-2022-036602 (KR) &middot; 2022 &middot; Dayoung Kil, Seong-heum Kim</span></span>"
+        title: 단일 파노라마 입력의 실내 공간 레이아웃 복원 모델 경량화
+        kind: Software Registration No.
+        number: C-2022-036602
+        jurisdiction: KR
+        inventors: Dayoung Kil, Seong-heum Kim
 
     Skills:
       - name: Frameworks

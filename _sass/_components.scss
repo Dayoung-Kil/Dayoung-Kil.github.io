@@ -110,6 +110,171 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
+.home-about {
+  --home-section-spacing: clamp(3.75rem, 5vw, 4.25rem);
+
+  .post-header {
+    margin-bottom: 1.85rem;
+  }
+
+  .clearfix > p {
+    margin-bottom: 1.25rem;
+    line-height: 1.7;
+
+    &:last-of-type {
+      margin-bottom: 0;
+    }
+  }
+
+  .clearfix > p strong,
+  .home-research strong {
+    color: var(--global-theme-color);
+    font-weight: 700;
+  }
+
+  .profile {
+    max-width: 14rem;
+
+    .more-info {
+      margin-top: 0.65rem;
+      line-height: 1.45;
+
+      .contact {
+        margin-bottom: 0.1rem;
+      }
+    }
+
+    .profile-heading {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.5rem;
+      margin-bottom: 0.2rem;
+
+      .role {
+        margin: 0;
+      }
+    }
+
+    .profile-contact-links {
+      flex-wrap: nowrap;
+      gap: 0.2rem;
+
+      .project-action {
+        min-width: 1.65rem;
+        min-height: 1.65rem;
+        padding: 0.15rem;
+      }
+    }
+  }
+
+  .home-research {
+    clear: both;
+    padding-top: var(--home-section-spacing);
+
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.3rem;
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      padding: 0.55rem 0;
+      border-top: 1px solid var(--global-divider-color);
+    }
+
+    span {
+      display: block;
+      color: var(--global-text-color-light);
+      font-size: 0.92rem;
+    }
+  }
+
+  .home-section {
+    margin-top: var(--home-section-spacing);
+  }
+
+  .home-section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.3rem;
+    }
+
+    a {
+      font-size: 0.875rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+  }
+}
+
+.news {
+  table {
+    margin: 0;
+  }
+
+  th,
+  td {
+    padding: 0.65rem 0;
+    border-top: 1px solid var(--global-divider-color);
+    line-height: 1.55;
+  }
+
+  th {
+    width: 8rem;
+    padding-inline-end: 0.75rem;
+    color: var(--global-theme-color);
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &.news-archive {
+    th,
+    td {
+      padding-block: 0.95rem;
+    }
+  }
+}
+
+@media (max-width: 575.98px) {
+  .home-about .post-header {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .news th {
+    width: 5.2rem;
+  }
+
+  .home-about .profile {
+    float: none !important;
+    order: 1;
+    width: 100%;
+    margin: 0 auto 1.25rem;
+    text-align: center;
+
+    img {
+      width: 8rem;
+    }
+
+    .profile-heading {
+      justify-content: center;
+    }
+  }
+}
+
 // Profile — draggable with mouse/touch; bio text reflows around it natively
 // via the float's `shape-outside: margin-box` (default for floats).
 
@@ -202,13 +367,34 @@ body.profile-drag-active {
     background-color: var(--global-card-bg-color);
     box-shadow: 0 2px 10px color-mix(in srgb, var(--global-text-color) 5%, transparent);
 
-    > .card-title {
+    > .card-title,
+    > .cv-section-header {
       margin: 0 0 0.75rem;
       padding-bottom: 0.65rem;
       border-bottom: 1px solid var(--global-divider-color);
       color: var(--global-text-color);
       font-size: 1.05rem;
       line-height: 1.35;
+    }
+
+    > .cv-section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.25rem 1rem;
+
+      h3 {
+        margin: 0;
+        color: inherit;
+        font-size: inherit;
+        line-height: inherit;
+      }
+
+      a {
+        font-size: 0.82rem;
+        font-weight: 600;
+      }
     }
 
     > .card-text,
@@ -251,17 +437,13 @@ body.profile-drag-active {
     .item,
     .interest-pill,
     .skill-tags .badge,
-    .location,
-    .pub-summary,
-    .award-summary {
+    .location {
       color: var(--global-text-color);
       font-size: var(--cv-body-size);
       line-height: 1.55;
     }
 
-    .location,
-    .pub-summary,
-    .award-summary {
+    .location {
       color: var(--global-text-color-light);
     }
 
@@ -294,69 +476,93 @@ body.profile-drag-active {
       font-size: var(--cv-body-size);
     }
 
-    .education-advisor {
-      margin: 0.25rem 0 0;
-      color: var(--global-text-color);
-      font-size: var(--cv-body-size);
-    }
+    .cv-summary p {
+      margin: 0;
 
-    .cv-year-group {
-      margin-bottom: 0.85rem;
-
-      .list-group-item {
-        border-bottom: 1px solid var(--global-divider-color);
-
-        &:last-child {
-          border-bottom: 0;
-        }
+      & + p {
+        margin-top: 0.65rem;
       }
     }
 
-    .cv-year-heading {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 1.75rem;
-      margin: 0 0 0.35rem;
-      padding: 0.15rem 0.4rem;
-      border: 1px solid var(--global-divider-color);
-      border-radius: 0.4rem;
-      color: var(--global-text-color);
-      font-size: var(--cv-body-size);
-      font-weight: 600;
-      line-height: 1;
-      letter-spacing: 0;
+    .cv-dated-row {
+      display: grid;
+      gap: 0.25rem 0.9rem;
+
+      @media (min-width: 576px) {
+        grid-template-columns: 7rem minmax(0, 1fr);
+
+        > .cv-dated-content {
+          grid-column: 2;
+        }
+      }
+
+      .cv-year-label {
+        margin: 0;
+        color: var(--global-theme-color);
+        font-family: inherit;
+        font-size: 0.88rem;
+        font-weight: 750;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.02em;
+        line-height: 1.5;
+      }
+
+      .title {
+        margin: 0;
+        font-family: inherit;
+        font-weight: 700;
+
+        a {
+          color: inherit;
+
+          &:hover,
+          &:focus-visible {
+            color: var(--global-theme-color);
+            text-decoration: underline;
+          }
+        }
+      }
+
+      .cv-entry-meta,
+      .cv-education-location,
+      .cv-education-note {
+        margin: 0.1rem 0 0;
+        color: color-mix(in srgb, var(--global-text-color) 76%, var(--global-bg-color));
+        font-size: 0.84rem;
+        line-height: 1.4;
+      }
     }
 
-    .cv-date-range {
-      box-sizing: border-box;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 1.75rem;
-      padding: 0.15rem 0.4rem;
-      border: 1px solid var(--global-divider-color);
-      border-radius: 0.4rem;
-      color: var(--global-text-color);
-      font-size: var(--cv-body-size);
-      font-weight: 600;
-      line-height: 1;
-      white-space: nowrap;
+    .cv-education {
+      .cv-dated-row {
+        padding: 0.55rem 0;
+      }
+
+      .cv-education-school {
+        margin: 0;
+        font-weight: 600;
+        line-height: 1.45;
+      }
     }
 
-    .cv-entry-meta,
-    .pub-summary,
-    .award-summary {
-      margin-top: 0.2rem;
-      margin-bottom: 0.2rem;
-    }
+    .cv-year-group {
+      & + .cv-year-group {
+        margin-top: 0.7rem;
+        padding-top: 0.7rem;
+        border-top: 1px solid var(--global-divider-color);
+      }
 
-    .pub-summary,
-    .cv-entry-meta {
-      display: -webkit-box;
-      overflow: hidden;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2;
+      .list-group-item {
+        padding: 0.5rem 0;
+
+        &:first-child {
+          padding-top: 0;
+        }
+
+        &:last-child {
+          padding-bottom: 0;
+        }
+      }
     }
 
     .interest-pill {

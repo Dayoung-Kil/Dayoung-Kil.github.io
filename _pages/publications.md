@@ -1,8 +1,8 @@
 ---
 layout: page
 permalink: /publications/
-title: publications
-description: Publications on efficient deep learning, model pruning, and vision-language models.
+title: Publications
+description: Journal articles, conference papers, and preprints.
 nav: true
 nav_order: 2
 ---
@@ -13,7 +13,7 @@ nav_order: 2
 
 {% include bib_search.liquid %}
 
-<div class="publications">
+<div class="publications publication-list">
 
 {% bibliography %}
 

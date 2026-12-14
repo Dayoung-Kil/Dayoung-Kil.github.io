@@ -4,6 +4,105 @@
 
 @use "variables" as v;
 
+.patent-list {
+  --patent-muted: color-mix(in srgb, var(--global-text-color) 76%, var(--global-bg-color));
+  margin-top: 1.8rem;
+
+  .patent-year + .patent-year {
+    margin-top: 2.5rem;
+  }
+
+  h2 {
+    margin: 0 0 0.6rem;
+    color: var(--global-theme-color);
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 0.035em;
+  }
+
+  .patent-entries {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .patent-entry {
+    border-top: 1px solid var(--global-divider-color);
+    padding-top: 0.9rem;
+
+    & + .patent-entry {
+      margin-top: 1.25rem;
+    }
+  }
+
+  .patent-type {
+    margin-bottom: 0.35rem;
+    color: var(--global-theme-color);
+    font-size: 0.8rem;
+    font-weight: 650;
+    line-height: 1.35;
+  }
+
+  h3 {
+    margin: 0;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 750;
+    letter-spacing: normal;
+    line-height: 1.5;
+    text-transform: none;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+
+  .patent-translation,
+  .patent-inventors {
+    margin: 0.25rem 0 0;
+    color: var(--patent-muted);
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .patent-numbers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.1rem;
+    margin: 0.6rem 0 0;
+    font-size: 0.82rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.45;
+
+    > div {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 0.35rem;
+    }
+
+    dt {
+      color: var(--patent-muted);
+      font-weight: 500;
+    }
+
+    dd {
+      margin: 0;
+      font-weight: 600;
+    }
+  }
+
+  @media (min-width: 576px) {
+    .patent-year {
+      display: grid;
+      grid-template-columns: 4.75rem minmax(0, 1fr);
+      column-gap: 1rem;
+    }
+
+    h2 {
+      margin: 0;
+      padding-top: 0.9rem;
+    }
+  }
+}
+
 .publications {
   margin-top: 2rem;
 
@@ -205,6 +304,80 @@
     }
     div.award.hidden.open {
       border-color: var(--global-highlight-color);
+    }
+  }
+}
+
+.publications.publication-list {
+  margin: 0;
+
+  h2.bibliography {
+    margin: 1.75rem 0 0.55rem;
+    padding: 0;
+    border: 0;
+    color: var(--global-theme-color);
+    font-size: 1.3rem;
+    text-align: end;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  ol.bibliography {
+    margin: 0;
+
+    > li {
+      margin: 0;
+      padding-block: 0.9rem;
+      border-top: 1px solid var(--global-divider-color);
+
+      > .row {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: flex-start;
+        gap: 0.85rem;
+        margin: 0;
+
+        > .abbr {
+          flex: 0 0 clamp(4.5rem, 16vw, 7rem);
+          max-width: none;
+          margin: 0;
+          padding: 0;
+        }
+
+        > [id] {
+          flex: 1 1 0;
+          min-width: 0;
+          max-width: none;
+          padding: 0;
+        }
+      }
+
+      .abbr figure {
+        margin: 0;
+      }
+
+      .title {
+        margin-bottom: 0.25rem;
+        font-weight: 700;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+      }
+
+      .author,
+      .periodical {
+        font-size: 0.875rem;
+        line-height: 1.5;
+      }
+
+      .periodical {
+        color: var(--global-text-color-light);
+      }
+
+      .links {
+        margin: 0.55rem 0 0;
+      }
     }
   }
 }

@@ -5,25 +5,22 @@
 {% assign award_years = entries | group_by_exp: 'entry', 'entry.date | slice: 0, 4' %}
 <div class="card-text font-weight-light cv-year-groups">
   {% for year_group in award_years %}
-    <section class="cv-year-group">
+    <section class="cv-year-group cv-dated-row">
       {% if year_group.name != '' %}
-        <h4 class="cv-year-heading">{{ year_group.name }}</h4>
+        <h4 class="cv-year-label">{{ year_group.name }}</h4>
       {% endif %}
-      <ul class="list-group list-group-flush">
+      <ul class="list-group list-group-flush cv-dated-content">
         {% for entry in year_group.items %}
           <li class="list-group-item">
-            <h6 class="title font-weight-bold">
+            <h5 class="title">
               {% if entry.url %}
                 <a href="{{ entry.url }}">{{ entry.title }}</a>
               {% else %}
                 {{ entry.title }}
               {% endif %}
-            </h6>
+            </h5>
             {% if entry.awarder %}
-              <p class="cv-entry-meta text-muted">{{ entry.awarder }}</p>
-            {% endif %}
-            {% if entry.summary %}
-              <p class="award-summary text-muted">{{ entry.summary | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+              <p class="cv-entry-meta">{{ entry.awarder }}</p>
             {% endif %}
           </li>
         {% endfor %}

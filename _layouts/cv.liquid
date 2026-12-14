@@ -79,7 +79,7 @@ layout: default
               {% endif %}
               {% if cv.label %}
                 <div class="cv-contact-item">
-                  <strong class="text-muted">Professional Title</strong>
+                  <strong class="text-muted">Position</strong>
                   <span>{{ cv.label }}</span>
                 </div>
               {% endif %}
@@ -121,8 +121,8 @@ layout: default
         <!-- Summary -->
         {% if cv.summary %}
           <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">Professional Summary</h3>
-            <p class="cv-summary">{{ cv.summary | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+            <h3 class="card-title font-weight-medium">{{ page.cv_summary_heading | default: 'Summary' }}</h3>
+            <div class="cv-summary">{{ cv.summary | markdownify }}</div>
           </div>
         {% endif %}
 
@@ -154,7 +154,18 @@ layout: default
 
           <a class="anchor" id="{{ section_title | slugify }}"></a>
           <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ section_title }}</h3>
+            {% if section_title == 'Publications' or section_title == 'Awards' or section_title == 'Patents' %}
+              {% assign section_path = section_title | downcase | prepend: '/' | append: '/' %}
+              <div class="cv-section-header">
+                <h3 class="font-weight-medium">{{ section_title }}</h3>
+                <a href="{{ section_path | relative_url }}"
+                  >All {{ section_title | downcase }}
+                  <span aria-hidden="true">&rarr;</span></a
+                >
+              </div>
+            {% else %}
+              <h3 class="card-title font-weight-medium">{{ section_title }}</h3>
+            {% endif %}
             <div>
               {% if section_title == 'Education' %}
                 {% assign entries = section_entries %}
@@ -221,7 +232,7 @@ layout: default
               {% endif %}
               {% if basics.label %}
                 <tr>
-                  <td class="p-1 pr-2 font-weight-bold"><b>Professional Title</b></td>
+                  <td class="p-1 pr-2 font-weight-bold"><b>Position</b></td>
                   <td class="p-1 pl-2 font-weight-light">{{ basics.label }}</td>
                 </tr>
               {% endif %}
@@ -263,7 +274,7 @@ layout: default
         <!-- Summary -->
         {% if site.data.resume.basics.summary %}
           <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">Professional Summary</h3>
+            <h3 class="card-title font-weight-medium">Summary</h3>
             <p>{{ site.data.resume.basics.summary | markdownify | remove: '<p>' | remove: '</p>' }}</p>
           </div>
         {% endif %}

@@ -7,7 +7,8 @@ nav_order: 7
 # cv_pdf: /assets/pdf/example_pdf.pdf # uncomment and set to your PDF path to show the download button
 cv_format: rendercv # options: rendercv, jsonresume
 cv_hidden_sections: [Skills, Interests]
-description: My academic CV, covering research on efficient deep learning and large vision-language models, along with publications, awards, and service.
+description: Education, research, publications, awards, and academic service.
+cv_summary_heading: Research Interests
 toc:
   sidebar: left
 _styles: >
