@@ -4,35 +4,35 @@ const ninja = document.querySelector('ninja-keys');
 // add the home and posts menu items
 ninja.data = [{
     id: "nav-about",
-    title: "about",
+    title: "About",
     section: "Navigation",
     handler: () => {
       window.location.href = "/";
     },
   },{id: "nav-publications",
-          title: "publications",
-          description: "Publications on efficient deep learning, model pruning, and vision-language models.",
+          title: "Publications",
+          description: "Journal articles, conference papers, and preprints.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/publications/";
           },
         },{id: "nav-awards",
-          title: "awards",
-          description: "Honors, prizes, and competition recognitions.",
+          title: "Awards",
+          description: "Academic honors and competition awards",
           section: "Navigation",
           handler: () => {
             window.location.href = "/awards/";
           },
         },{id: "nav-patents",
-          title: "patents",
-          description: "Registered patents and software.",
+          title: "Patents",
+          description: "Patents and software registrations",
           section: "Navigation",
           handler: () => {
             window.location.href = "/patents/";
           },
         },{id: "nav-cv",
           title: "CV",
-          description: "My academic CV, covering research on efficient deep learning and large vision-language models, along with publications, awards, and service.",
+          description: "Education, research, publications, awards, and academic service.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/cv/";
