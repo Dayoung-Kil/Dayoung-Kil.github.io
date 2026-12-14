@@ -188,11 +188,14 @@ exclude:
   - package.json
   - package-lock.json
   - _pages/about_einstein.md
+  - _pages/blog.md
   - purgecss.config.js
   - README.md
   - readme_preview/
   - vendor
-  - _posts/2023-07-04-jupyter-notebook.md
+  # Keep Notes sources in the repository while the section is unpublished.
+  - _posts/
+  - assets/img/notes/
   - assets/jupyter/
   - bundle_install.log
   - jekyll_serve.log
