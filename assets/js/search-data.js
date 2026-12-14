@@ -61,7 +61,7 @@ ninja.data = [{
               window.location.href = "/projects/eumu/";
             },},{id: "projects-face-out",
           title: 'Face Out',
-          description: "A web app that keeps one selected person visible while blurring everyone else in a photo or video.",
+          description: "A web app that keeps a selected person visible while applying a mosaic to everyone else&#39;s face in a photo or video.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/face-out/";
             },},{id: "projects-ai-generated-image-detection-on-edge",
