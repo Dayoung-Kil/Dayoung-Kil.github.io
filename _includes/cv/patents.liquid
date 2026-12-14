@@ -1,0 +1,17 @@
+{% assign patent_years = entries | group_by_exp: 'entry', 'entry.year' %}
+<div class="card-text font-weight-light cv-year-groups">
+  {% for year_group in patent_years %}
+    <section class="cv-year-group">
+      {% if year_group.name != '' %}
+        <h4 class="cv-year-heading">{{ year_group.name }}</h4>
+      {% endif %}
+      <ul class="list-group list-group-flush">
+        {% for entry in year_group.items %}
+          {% if entry.bullet %}
+            <li class="list-group-item">{{ entry.bullet | markdownify | remove: '<p>' | remove: '</p>' }}</li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </section>
+  {% endfor %}
+</div>

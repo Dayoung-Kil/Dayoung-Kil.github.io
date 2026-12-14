@@ -7,7 +7,8 @@
     <div class="skill-item">
       <div class="skill-cat">
         {% if entry.icon %}<i class="{{ entry.icon }}"></i>{% endif %}
-        {{- entry.name -}}{%- if entry.level %} ({{ entry.level }}){% endif -%}
+        {{- entry.name -}}
+        {%- if entry.level %} ({{ entry.level }}){% endif -%}
       </div>
       {% if entry.keywords %}
         <div class="skill-tags">
@@ -19,33 +20,3 @@
     </div>
   {% endfor %}
 </div>
-
-<style>
-  .cv-skills .skill-item {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.25rem 0.6rem;
-    padding: 0.4rem 0;
-  }
-  .cv-skills .skill-cat {
-    flex: 0 0 9rem;
-    font-weight: 600;
-    font-size: 0.82rem;
-    color: var(--global-theme-color);
-  }
-  .cv-skills .skill-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.3rem;
-  }
-  .cv-skills .skill-tags .badge {
-    font-size: 0.72rem;
-    font-weight: 400;
-  }
-  @media (max-width: 576px) {
-    .cv-skills .skill-cat {
-      flex-basis: 100%;
-    }
-  }
-</style>

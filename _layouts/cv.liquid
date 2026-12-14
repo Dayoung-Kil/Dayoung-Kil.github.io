@@ -70,51 +70,51 @@ layout: default
         {% if cv.name or cv.label or cv.location or cv.email or cv.phone or cv.website %}
           <div class="card mt-3 p-3">
             <h3 class="card-title font-weight-medium">Contact Information</h3>
-            <table class="table table-cv table-sm table-borderless">
+            <div class="cv-contact-list">
               {% if cv.name %}
-                <tr>
-                  <td class="p-1 pr-2 font-weight-bold"><b>Name</b></td>
-                  <td class="p-1 pl-2 font-weight-light">{{ cv.name }}</td>
-                </tr>
+                <div class="cv-contact-item">
+                  <strong class="text-muted">Name</strong>
+                  <span>{{ cv.name }}</span>
+                </div>
               {% endif %}
               {% if cv.label %}
-                <tr>
-                  <td class="p-1 pr-2 font-weight-bold"><b>Professional Title</b></td>
-                  <td class="p-1 pl-2 font-weight-light">{{ cv.label }}</td>
-                </tr>
+                <div class="cv-contact-item">
+                  <strong class="text-muted">Professional Title</strong>
+                  <span>{{ cv.label }}</span>
+                </div>
               {% endif %}
               {% if cv.email %}
-                <tr>
-                  <td class="p-1 pr-2 font-weight-bold"><b>Email</b></td>
-                  <td class="p-1 pl-2 font-weight-light">{{ cv.email }}</td>
-                </tr>
+                <div class="cv-contact-item">
+                  <strong class="text-muted">Email</strong>
+                  <a href="mailto:{{ cv.email }}">{{ cv.email }}</a>
+                </div>
               {% endif %}
               {% if cv.phone %}
-                <tr>
-                  <td class="p-1 pr-2 font-weight-bold"><b>Phone</b></td>
-                  <td class="p-1 pl-2 font-weight-light">{{ cv.phone }}</td>
-                </tr>
+                <div class="cv-contact-item">
+                  <strong class="text-muted">Phone</strong>
+                  <span>{{ cv.phone }}</span>
+                </div>
               {% endif %}
               {% if cv.address %}
-                <tr>
-                  <td class="p-1 pr-2 font-weight-bold"><b>Location</b></td>
-                  <td class="p-1 pl-2 font-weight-light">
+                <div class="cv-contact-item">
+                  <strong class="text-muted">Location</strong>
+                  <span>
                     {% if cv.address.street %}{{ cv.address.street }}, {% endif %}
                     {% if cv.address.city %}{{ cv.address.city }}, {% endif %}
                     {% if cv.address.region %}{{ cv.address.region }} {% endif %}
                     {% if cv.address.postalCode %}{{ cv.address.postalCode }}{% endif %}
-                  </td>
-                </tr>
+                  </span>
+                </div>
               {% endif %}
               {% if cv.website %}
-                <tr>
-                  <td class="p-1 pr-2 font-weight-bold"><b>Website</b></td>
-                  <td class="p-1 pl-2 font-weight-light">
+                <div class="cv-contact-item">
+                  <strong class="text-muted">Website</strong>
+                  <span>
                     <a href="{{ cv.website }}" target="_blank">{{ cv.website }}</a>
-                  </td>
-                </tr>
+                  </span>
+                </div>
               {% endif %}
-            </table>
+            </div>
           </div>
         {% endif %}
 
@@ -165,6 +165,9 @@ layout: default
               {% elsif section_title == 'Publications' %}
                 {% assign entries = section_entries %}
                 {% include cv/publications.liquid %}
+              {% elsif section_title == 'Patents' %}
+                {% assign entries = section_entries %}
+                {% include cv/patents.liquid %}
               {% elsif section_title == 'Skills' %}
                 {% assign entries = section_entries %}
                 {% include cv/skills.liquid %}
@@ -190,7 +193,9 @@ layout: default
                     {% if entry.bullet %}
                       <li class="list-group-item">{{ entry.bullet | markdownify | remove: '<p>' | remove: '</p>' }}</li>
                     {% elsif entry.label %}
-                      <li class="list-group-item"><strong>{{ entry.label }}:</strong> {{ entry.details }}</li>
+                      <li class="list-group-item">
+                        <strong>{{ entry.label }}:</strong> {{ entry.details }}
+                      </li>
                     {% endif %}
                   {% endfor %}
                 </ul>

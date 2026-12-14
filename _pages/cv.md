@@ -14,7 +14,4 @@ _styles: >
   .patent { font-size: 1rem; line-height: 1.45; }
   .patent strong { font-weight: 600; }
   .patent .meta { font-size: 0.82rem; }
-  .cv-summary { font-size: 0.85rem; line-height: 1.6; }
-  .cv .items .item { font-size: 0.8rem; line-height: 1.5; }
-  .award-summary { font-size: 0.8rem; line-height: 1.5; color: var(--global-text-color-light, #828282); }
 ---
