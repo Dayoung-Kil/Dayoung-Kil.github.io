@@ -36,7 +36,7 @@ nav_order: 4
         <a class="btn btn-sm btn-outline-primary me-1" href="https://lpcv.ai/2026LPCVC/winners/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-ranking-star me-1"></i> Results</a>
         <a class="btn btn-sm btn-outline-primary me-1" href="https://github.com/LPCV-SSUPER-POWER/Track3-AI-Generated-Images-Detection" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github me-1"></i> Code</a>
         <a class="btn btn-sm btn-outline-primary me-1" href="https://huggingface.co/Dayoung-space/SSUPER-AIGID" target="_blank" rel="noopener noreferrer">&#129303; Weights</a>
-        <a class="btn btn-sm btn-outline-primary" href="{{ '/projects/lpcv-2026-aigid/' | relative_url }}"><i class="fa-solid fa-diagram-project me-1"></i> View blog</a>
+        <a class="btn btn-sm btn-outline-primary" href="{{ '/projects/lpcv-2026-aigid/' | relative_url }}"><i class="fa-solid fa-diagram-project me-1"></i> Project Page</a>
       </div>
     </div>
   </div>
@@ -84,7 +84,7 @@ nav_order: 4
       <div class="timeline-subtitle">AI융합 경진대회</div>
       <div class="timeline-meta">주관: 숭실대학교 AI융합학부</div>
       <div class="timeline-date">2021.11.12</div>
-      <div class="mt-2"><a class="btn btn-sm btn-outline-primary" href="{{ '/projects/face-out/' | relative_url }}"><i class="fa-solid fa-diagram-project me-1"></i> View blog</a></div>
+      <div class="mt-2"><a class="btn btn-sm btn-outline-primary" href="{{ '/projects/face-out/' | relative_url }}"><i class="fa-solid fa-diagram-project me-1"></i> Project Page</a></div>
     </div>
 
     <div class="timeline-item">
@@ -92,7 +92,7 @@ nav_order: 4
       <div class="timeline-subtitle">제11회 숭실 캡스톤디자인 경진대회</div>
       <div class="timeline-meta">주관: 숭실대학교</div>
       <div class="timeline-date">2021.09.28</div>
-      <div class="mt-2"><a class="btn btn-sm btn-outline-primary" href="{{ '/projects/face-out/' | relative_url }}"><i class="fa-solid fa-diagram-project me-1"></i> View blog</a></div>
+      <div class="mt-2"><a class="btn btn-sm btn-outline-primary" href="{{ '/projects/face-out/' | relative_url }}"><i class="fa-solid fa-diagram-project me-1"></i> Project Page</a></div>
     </div>
 
     <div class="timeline-item">
