@@ -396,7 +396,7 @@
     --project-toc-gap: 2rem;
 
     display: grid;
-    max-width: calc(var(--project-toc-width) + var(--project-toc-gap) + var(--project-content-width));
+    max-width: 59rem;
     grid-template-columns: var(--project-toc-width) minmax(0, 1fr);
     grid-template-areas: "toc header" "toc article";
     column-gap: var(--project-toc-gap);
