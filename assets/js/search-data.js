@@ -54,7 +54,12 @@ ninja.data = [{
           section: "News",},{id: "news-achieved-1st-place-in-the-mumu-mobile-unified-multimodal-understanding-track-of-the-8th-lsvos-challenge-at-eccv-2026-with-eumu-a-single-239m-parameter-model-that-jointly-performs-multi-concept-tagging-open-vocabulary-detection-and-captioning",
           title: 'Achieved 1st place in the MUMU (Mobile Unified Multimodal Understanding) Track of the...',
           description: "",
-          section: "News",},{id: "projects-face-out",
+          section: "News",},{id: "projects-efficient-unified-multimodal-understanding",
+          title: 'Efficient Unified Multimodal Understanding',
+          description: "One compact model that tags images, detects open-vocabulary objects, and writes captions by sharing visual features and refining predictions across tasks.",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/eumu/";
+            },},{id: "projects-face-out",
           title: 'Face Out',
           description: "A web app that keeps one selected person visible while blurring everyone else in a photo or video.",
           section: "Projects",handler: () => {
