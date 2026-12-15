@@ -7,11 +7,10 @@ first_name: Dayoung
 middle_name:
 last_name: Kil
 contact_note: >
-  Feel free to reach out by email for research collaborations or questions.
-description: > # the ">" symbol means to ignore newlines until "footer_text:"
+  For research collaborations or questions about my work, please contact me by email.
+description: >
   Personal academic website of Dayoung Kil, Ph.D. Student at the VIP Lab, Soongsil University.
-footer_text: >
-  Toward the accuracy–compute frontier for modern vision-language systems.
+footer_text:
 keywords: Dayoung Kil, Soongsil University, VIP Lab, efficient deep learning, model pruning, LVLM, MM-LLM, computer vision
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: logo2.png # custom favicon — logo2

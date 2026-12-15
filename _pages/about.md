@@ -14,7 +14,7 @@ profile:
     <p class="contact">Seoul, Republic of Korea</p>
 
 selected_papers: true
-social: false
+social: true
 
 announcements:
   enabled: true

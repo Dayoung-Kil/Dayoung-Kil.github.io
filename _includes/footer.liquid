@@ -1,8 +1,5 @@
 {% capture footer_contents %}
-  &copy; Copyright {{ site.time | date: '%Y' }}
-  {{ site.first_name }}
-  {{ site.middle_name }}
-  {{ site.last_name }}. {{ site.footer_text }}
+  {{ site.footer_text }}
   {% if site.impressum_path %}
     <a href="{{ site.url }}{{ site.baseurl }}{{ site.impressum_path }}">Impressum</a>.
   {% endif %}
@@ -10,14 +7,24 @@
     Last updated: {{ 'now' | date: '%B %d, %Y' }}.
   {% endif %}
 {% endcapture %}
+{% assign footer_contents = footer_contents | strip %}
 
 {% if site.footer_fixed %}
-  <footer class="fixed-bottom" role="contentinfo">
-    <div class="container mt-0">
-      {{ footer_contents }}
-    </div>
+  <footer
+    class="fixed-bottom"
+    {% if footer_contents == '' %}
+      aria-hidden="true"
+    {% else %}
+      role="contentinfo"
+    {% endif %}
+  >
+    {% if footer_contents != '' %}
+      <div class="container mt-0">
+        {{ footer_contents }}
+      </div>
+    {% endif %}
   </footer>
-{% else %}
+{% elsif footer_contents != '' or site.newsletter.enabled %}
   <footer class="sticky-bottom mt-5" role="contentinfo">
     {% if site.newsletter.enabled %}
       {% include newsletter.liquid %}
