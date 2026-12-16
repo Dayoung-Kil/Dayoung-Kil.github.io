@@ -1,0 +1,60 @@
+{% if include.variant == 'outputs' %}
+  <svg viewBox="0 0 280 156" role="img" aria-label="Illustration of EUMU's three outputs: tags, object boxes, and a caption.">
+    <rect width="280" height="156" rx="12" fill="#eaf0f8" />
+    <g fill="#fff" stroke="#bac9dd" stroke-width="1.5">
+      <rect x="12" y="35" width="78" height="86" rx="8" />
+      <rect x="101" y="35" width="78" height="86" rx="8" />
+      <rect x="190" y="35" width="78" height="86" rx="8" />
+    </g>
+    <g fill="#3b597c" font-family="system-ui, sans-serif" font-size="10" font-weight="650" text-anchor="middle">
+      <text x="51" y="106">Tags</text>
+      <text x="140" y="106">Detections</text>
+      <text x="229" y="106">Caption</text>
+    </g>
+    <g fill="none" stroke="#385879" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">
+      <path d="M36 57h18l14 14-14 14-18-18z" />
+      <circle cx="43" cy="64" r="1.6" fill="#385879" />
+      <path d="M121 61v-7h8m22 0h8v7m0 16v7h-8m-22 0h-8v-7" />
+      <path d="M128 77l8-9 5 5 5-7 7 11z" />
+      <path d="M214 56h30v21h-15l-8 7v-7h-7z" />
+      <path d="M220 63h17m-17 6h13" />
+    </g>
+  </svg>
+{% else %}
+  <svg
+    viewBox="0 0 280 156"
+    role="img"
+    aria-label="{% if include.variant == 'detections' %}Schematic baseball scene with example detection boxes around a person and a baseball bat.{% else %}Illustrated input: a batter at a baseball field.{% endif %}"
+  >
+    <rect width="280" height="156" rx="12" fill="#cfe1f3" />
+    <path d="M0 59l37-19 33 13 38-21 38 24 45-17 42 14 47-22v52H0z" fill="#a4bfae" />
+    <path d="M0 68h280v25H0z" fill="#688d75" />
+    <path d="M0 78h280v78H0z" fill="#97b583" />
+    <path d="M0 156l109-64 47-13 47 13 77 52v12z" fill="#ddb78e" />
+    <path d="M41 156l112-59 96 59" fill="none" stroke="#f9f3e9" stroke-width="2" />
+    <path d="M161 128l7 2-1 5-6 3-6-3v-5z" fill="#fbf7f2" />
+    <path d="M16 66h43v15H16z" fill="#49667b" />
+    <path d="M22 71h31m-31 4h20" stroke="#dce7e9" stroke-width="1.4" />
+    <ellipse cx="153" cy="132" rx="32" ry="4" fill="#9d7b5b" opacity=".4" />
+    <path d="M143 106l-3 13-10 9m25-23 4 14 13 7" fill="none" stroke="#f4eee4" stroke-linecap="round" stroke-width="7" />
+    <path d="M124 130h11m35-2h9" stroke="#31455b" stroke-linecap="round" stroke-width="4" />
+    <path d="M143 86l13-2 5 25-21 2z" fill="#344e75" />
+    <circle cx="149" cy="76" r="8" fill="#af7756" />
+    <path d="M141 77v-4a8 8 0 0 1 16 0l6 2-6 2z" fill="#344e75" />
+    <path d="M146 91l10 5 9-10m-9 5 4 1 7-8" fill="none" stroke="#af7756" stroke-linecap="round" stroke-width="4" />
+    <path d="M166 85l25-32" stroke="#82441f" stroke-linecap="round" stroke-width="5.5" />
+    <path d="M178 70l13-17" stroke="#f4c685" stroke-linecap="round" stroke-width="4" />
+    {% if include.variant == 'detections' %}
+      <g fill="none" stroke-width="2">
+        <rect x="120" y="65" width="61" height="69" rx="2" stroke="#144e83" />
+        <rect x="162" y="47" width="35" height="44" rx="2" stroke="#934321" />
+      </g>
+      <rect x="82" y="66" width="38" height="15" rx="3" fill="#144e83" />
+      <rect x="197" y="47" width="65" height="15" rx="3" fill="#934321" />
+      <g fill="#fff" font-family="system-ui, sans-serif" font-size="9" font-weight="650">
+        <text x="86" y="76.5">Person</text>
+        <text x="201" y="57.5">Baseball bat</text>
+      </g>
+    {% endif %}
+  </svg>
+{% endif %}

@@ -1,55 +1,77 @@
----
-layout: default
----
-<div class="project-page{% if page.toc == true %} project-page-with-toc{% endif %}">
-  <header class="project-header">
-    <p class="project-context">{{ page.project_context | escape }}</p>
-    <h1>{{ page.title | escape }}</h1>
-    <p class="project-lead">{{ page.description | escape }}</p>
-    {% if page.project_people %}
-      <p class="project-people">{{ page.project_people | escape }}</p>
-    {% endif %}
+<!doctype html>
+<html lang="{{ site.lang }}">
+  <head>
+    {% include head.liquid %}
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=League+Spartan:wght@800;900&amp;display=swap">
+  </head>
+  <body class="project-document">
+    <main class="project-page" id="project-content">
+      <header class="project-header">
+        <h1>{{ page.title | escape }}</h1>
+        {% if page.project_people %}
+          <p class="project-people">{{ page.project_people | escape }}</p>
+        {% endif %}
+        {% if page.project_affiliation %}
+          <p class="project-affiliation">{{ page.project_affiliation | escape }}</p>
+        {% endif %}
+        {% if page.project_context %}
+          <p class="project-context">{{ page.project_context | escape }}</p>
+        {% endif %}
 
-    <div class="project-actions">
-      {% if page.project_primary_link %}
-        <a
-          class="project-action{% if page.project_primary_link.emphasized != false %} project-action-primary{% endif %}"
-          href="{{ page.project_primary_link.url | escape }}"
-        >
-          {% if page.project_primary_link.icon %}
-            <i class="{{ page.project_primary_link.icon | escape }}" aria-hidden="true"></i>
+        {% if page.paper or page.github or page.model or page.project_primary_link %}
+          <div class="project-actions">
+            {% if page.paper %}
+              <a class="project-action" href="{{ page.paper | escape }}" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-file-lines" aria-hidden="true"></i> Paper
+              </a>
+            {% endif %}
+            {% if page.github %}
+              <a class="project-action" href="{{ page.github | escape }}" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-github" aria-hidden="true"></i> Code
+              </a>
+            {% endif %}
+            {% if page.model %}
+              <a class="project-action" href="{{ page.model | escape }}" target="_blank" rel="noopener noreferrer">
+                <img class="project-huggingface-icon" src="https://huggingface.co/datasets/huggingface/brand-assets/resolve/main/hf-logo-monochrome.svg" alt="" aria-hidden="true" width="18" height="18">
+                Model weights
+              </a>
+            {% endif %}
+            {% if page.project_primary_link %}
+              <a class="project-action" href="{{ page.project_primary_link.url | escape }}">
+                {% if page.project_primary_link.icon %}
+                  <i class="{{ page.project_primary_link.icon | escape }}" aria-hidden="true"></i>
+                {% endif %}
+                {{- page.project_primary_link.label | escape -}}
+              </a>
+            {% endif %}
+          </div>
+        {% endif %}
+      </header>
+
+      {% if page.project_headline %}
+        <section class="project-overview" aria-labelledby="project-overview-title">
+          <h2 id="project-overview-title">{{ page.project_headline | escape }}</h2>
+          <p>{{ page.description | escape }}</p>
+          {% if page.project_results %}
+            <dl class="project-metrics">
+              {% for result in page.project_results %}
+                <div>
+                  <dt>{{ result.label | escape }}</dt>
+                  <dd>{{ result.value | escape }}</dd>
+                </div>
+              {% endfor %}
+            </dl>
           {% endif %}
-          {{- page.project_primary_link.label | escape -}}
-        </a>
+        </section>
       {% endif %}
-      {% if page.paper %}
-        <a class="project-action" href="{{ page.paper | escape }}" target="_blank" rel="noopener noreferrer">
-          <i class="fa-solid fa-file-lines" aria-hidden="true"></i> Paper
-        </a>
-      {% endif %}
-      {% if page.github %}
-        <a class="project-action" href="{{ page.github | escape }}" target="_blank" rel="noopener noreferrer">
-          <i class="fa-brands fa-github" aria-hidden="true"></i> Code
-        </a>
-      {% endif %}
-      {% if page.model %}
-        <a class="project-action" href="{{ page.model | escape }}" target="_blank" rel="noopener noreferrer">
-          <span aria-hidden="true">🤗</span> Model weights
-        </a>
-      {% endif %}
-    </div>
-  </header>
 
-  {% if page.toc == true %}
-    <div class="project-toc-column">
-      <nav class="project-toc" aria-labelledby="project-toc-title">
-        <p id="project-toc-title">On this page</p>
-        {% toc %}
+      <article class="project-article">
+        {{ content }}
+      </article>
+      <nav class="project-home" aria-label="Portfolio">
+        <a href="{{ '/' | relative_url }}" aria-label="More on the homepage"> <i class="fa-solid fa-ellipsis" aria-hidden="true"></i> More </a>
       </nav>
-    </div>
-  {% endif %}
-
-  <article class="project-article">
-    {{ content }}
-  </article>
-</div>
+    </main>
+    {% include scripts.liquid %}
+  </body>
+</html>

@@ -1,0 +1,40 @@
+<svg viewBox="0 0 280 156" aria-hidden="true">
+  {% if include.variant == 'reconstruction' %}
+    <rect width="280" height="156" rx="12" fill="#e3efed" />
+    <path d="M40 101l92-45 108 28-91 50z" fill="#d8c69c" stroke="#59786e" stroke-width="2" stroke-linejoin="round" />
+    <path d="M40 101V63l92-44v37z" fill="#e1ece2" stroke="#59786e" stroke-width="2" stroke-linejoin="round" />
+    <path d="M132 56V19l108 28v37z" fill="#aac4b4" stroke="#59786e" stroke-width="2" stroke-linejoin="round" />
+    <path d="M40 63l107 26 93-42m-93 42v45" fill="none" stroke="#59786e" stroke-width="1.5" stroke-dasharray="5 5" />
+    <path d="M73 85V57l35-16v28z" fill="#f7eee1" stroke="#59786e" stroke-width="2" stroke-linejoin="round" />
+    <path d="M159 53V38l36 9v15z" fill="#f5f3e1" stroke="#59786e" stroke-width="2" stroke-linejoin="round" />
+    <path d="M107 100l37-18 29 8-37 19z" fill="#b17c54" stroke="#825e46" stroke-width="2" stroke-linejoin="round" />
+    <path d="M107 100v9m66-19v9m-37 10v10" stroke="#825e46" stroke-width="2" stroke-linecap="round" />
+  {% else %}
+    {% if include.variant == 'boundaries' %}
+      <rect width="280" height="156" rx="12" fill="#e9f0df" />
+    {% else %}
+      <rect width="280" height="156" rx="12" fill="#f7ecdd" />
+    {% endif %}
+    <rect x="16" y="27" width="248" height="102" rx="9" fill="#e4d2b6" stroke="#ad987c" stroke-width="2" />
+    <path d="M17 39l46 22h151l49-22v77l-49-24H63l-46 24z" fill="#f3eadb" />
+    <path d="M17 116l46-24h151l49 24v5a7 7 0 0 1-7 7H24a7 7 0 0 1-7-7z" fill="#c7ac86" />
+    <path d="M63 61v31m151-31v31" stroke="#a58b70" stroke-width="1.5" />
+    <path d="M87 65h38v23H87z" fill="#bdcdb1" stroke="#918971" stroke-width="1.5" />
+    <path d="M106 65v23m-19-11h38" stroke="#fff8e9" stroke-width="1.5" />
+    <path d="M186 92V67h18v25" fill="#e2cbae" stroke="#918971" stroke-width="1.5" />
+    <path d="M121 104l16-16h28l16 16z" fill="#ac7854" />
+    <path d="M124 104v8m54-8v8" stroke="#795741" stroke-width="2" />
+    {% if include.variant == 'boundaries' %}
+      <g fill="none" stroke="#317269" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 39l45 22h151l48-22M18 116l45-24h151l48 24" />
+        <path d="M63 61v31m151-31v31" stroke-dasharray="5 4" />
+      </g>
+      <g fill="#317269">
+        <circle cx="63" cy="61" r="3" />
+        <circle cx="63" cy="92" r="3" />
+        <circle cx="214" cy="61" r="3" />
+        <circle cx="214" cy="92" r="3" />
+      </g>
+    {% endif %}
+  {% endif %}
+</svg>

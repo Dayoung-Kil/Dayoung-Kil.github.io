@@ -1,0 +1,20 @@
+<figure class="project-flow">
+  <figcaption>{{ include.flow.title | escape }}</figcaption>
+  <ol class="project-flow-steps" role="list">
+    {% for step in include.flow.steps %}
+      <li>
+        <div class="project-flow-node">
+          <div class="project-flow-visual">
+            {% assign illustration_file = include.flow.illustration %}
+            {% include {{ illustration_file }} variant=step.illustration %}
+          </div>
+          <strong>{{ step.title | escape }}</strong>
+          <span>{{ step.description | escape }}</span>
+        </div>
+        {% unless forloop.last %}
+          <span class="project-flow-arrow" aria-hidden="true">&rarr;</span>
+        {% endunless %}
+      </li>
+    {% endfor %}
+  </ol>
+</figure>

@@ -1,0 +1,47 @@
+<svg viewBox="0 0 280 156" aria-hidden="true">
+  {% case include.variant %}
+    {% when 'annotation' %}
+      <rect width="280" height="156" rx="12" fill="#fff1df" />
+      <rect x="25" y="38" width="114" height="80" rx="9" fill="#fff" stroke="#b8997e" stroke-width="2" />
+      <rect x="34" y="47" width="96" height="62" rx="5" fill="#efdfc9" />
+      <circle cx="108" cy="62" r="7" fill="#f9d587" />
+      <path d="M34 109V95l23-25 20 18 15-11 38 28v4z" fill="#6b9779" />
+      <path d="M93 68h24v27H93z" fill="none" stroke="#b86b31" stroke-width="2" stroke-dasharray="4 3" />
+      <path d="M127 75h24" stroke="#9d7358" stroke-width="2" />
+      <rect x="151" y="30" width="104" height="96" rx="9" fill="#fff" stroke="#b8997e" stroke-width="2" />
+      <path d="M167 52h37" stroke="#694336" stroke-width="4" stroke-linecap="round" />
+      <g fill="none" stroke="#538568" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M167 69l3 3 6-7m8 5h53m-70 16 3 3 6-7m8 5h44m-61 16 3 3 6-7m8 5h49" />
+      </g>
+    {% when 'training' %}
+      <rect width="280" height="156" rx="12" fill="#f8e8e6" />
+      <path d="M42 78h196" stroke="#b29b8f" stroke-width="2.5" stroke-dasharray="5 4" />
+      <g fill="#fff" stroke="#b7887c" stroke-width="2">
+        <rect x="20" y="52" width="48" height="52" rx="8" />
+        <rect x="84" y="52" width="48" height="52" rx="8" />
+        <rect x="148" y="52" width="48" height="52" rx="8" />
+        <rect x="212" y="52" width="48" height="52" rx="8" fill="#eed2c5" />
+      </g>
+      <g fill="#694336" font-family="system-ui, sans-serif" font-size="15" font-weight="700" text-anchor="middle">
+        <text x="44" y="83">P1</text>
+        <text x="108" y="83">P2</text>
+        <text x="172" y="83">P3</text>
+        <text x="236" y="83">P4</text>
+      </g>
+      <path d="M44 45V26h192v19" fill="none" stroke="#a46b58" stroke-width="2" stroke-linecap="round" />
+      <path d="M44 112v17h192v-17" fill="none" stroke="#a46b58" stroke-width="2" stroke-linecap="round" />
+    {% when 'inference' %}
+      <rect width="280" height="156" rx="12" fill="#e8f1e9" />
+      <rect x="91" y="12" width="98" height="132" rx="14" fill="#393939" />
+      <rect x="98" y="21" width="84" height="114" rx="9" fill="#fff" />
+      <rect x="110" y="35" width="60" height="39" rx="5" fill="#efdfc9" />
+      <circle cx="156" cy="46" r="4" fill="#f9d587" />
+      <path d="M110 74v-9l15-15 13 11 9-6 23 17v2z" fill="#6b9779" />
+      <rect x="110" y="82" width="60" height="17" rx="5" fill="#eed2c5" />
+      <path d="M117 90l3 3 5-6m6 4h29m-41 17h43m-43 8h33" fill="none" stroke="#43674e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M69 63h22m98 30h24" stroke="#b29b8f" stroke-width="2" stroke-dasharray="4 3" />
+      <rect x="47" y="51" width="22" height="22" rx="5" fill="#fff" stroke="#b7887c" stroke-width="2" />
+      <rect x="213" y="81" width="22" height="22" rx="5" fill="#fff" stroke="#b7887c" stroke-width="2" />
+      <path d="M52 62h12m-6-6v12m160 24h12" stroke="#694336" stroke-width="2" stroke-linecap="round" />
+  {% endcase %}
+</svg>
