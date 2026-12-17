@@ -18,7 +18,7 @@
           <p class="project-context">{{ page.project_context | escape }}</p>
         {% endif %}
 
-        {% if page.paper or page.github or page.model or page.project_primary_link %}
+        {% if page.paper or page.github or page.model or page.project_primary_link or page.project_challenge_link or page.project_leaderboard_link %}
           <div class="project-actions">
             {% if page.paper %}
               <a class="project-action" href="{{ page.paper | escape }}" target="_blank" rel="noopener noreferrer">
@@ -36,6 +36,22 @@
                 Model weights
               </a>
             {% endif %}
+            {% if page.project_challenge_link %}
+              <a class="project-action" href="{{ page.project_challenge_link.url | escape }}" target="_blank" rel="noopener noreferrer">
+                {% if page.project_challenge_link.icon %}
+                  <i class="{{ page.project_challenge_link.icon | escape }}" aria-hidden="true"></i>
+                {% endif %}
+                {{- page.project_challenge_link.label | escape -}}
+              </a>
+            {% endif %}
+            {% if page.project_leaderboard_link %}
+              <a class="project-action" href="{{ page.project_leaderboard_link.url | escape }}" target="_blank" rel="noopener noreferrer">
+                {% if page.project_leaderboard_link.icon %}
+                  <i class="{{ page.project_leaderboard_link.icon | escape }}" aria-hidden="true"></i>
+                {% endif %}
+                {{- page.project_leaderboard_link.label | escape -}}
+              </a>
+            {% endif %}
             {% if page.project_primary_link %}
               <a class="project-action" href="{{ page.project_primary_link.url | escape }}">
                 {% if page.project_primary_link.icon %}
@@ -50,14 +66,14 @@
 
       {% if page.project_headline %}
         <section class="project-overview" aria-labelledby="project-overview-title">
-          <h2 id="project-overview-title">{{ page.project_headline | escape }}</h2>
+          <h2 id="project-overview-title">{{ page.project_headline | escape }}{% if page.project_headline_emphasis %} <span class="project-emphasis">{{ page.project_headline_emphasis | escape }}</span>{% endif %}</h2>
           <p>{{ page.description | escape }}</p>
           {% if page.project_results %}
             <dl class="project-metrics">
               {% for result in page.project_results %}
                 <div>
                   <dt>{{ result.label | escape }}</dt>
-                  <dd>{{ result.value | escape }}</dd>
+                  <dd{% if result.highlight %} class="project-emphasis"{% endif %}>{{ result.value | escape }}</dd>
                 </div>
               {% endfor %}
             </dl>

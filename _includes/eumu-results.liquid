@@ -1,0 +1,44 @@
+<div class="eumu-result-grid" aria-label="Examples from EUMU's final submission">
+  {% for example in include.examples %}
+    <article class="eumu-result-card">
+      <header class="eumu-result-heading">
+        <span>{{ forloop.index | prepend: '0' }}</span>
+        <h3>{{ example.title | escape }}</h3>
+      </header>
+
+      <div class="eumu-result-images">
+        <figure>
+          <p class="eumu-task-label"><i class="fa-solid fa-image" aria-hidden="true"></i> Input</p>
+          <img src="{{ example.input | relative_url }}" alt="Input image for {{ example.title | escape }}" data-zoomable loading="lazy">
+        </figure>
+        <figure>
+          <p class="eumu-task-label"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> Image detection</p>
+          <img src="{{ example.detection | relative_url }}" alt="Detected objects in {{ example.title | escape }}" data-zoomable loading="lazy">
+        </figure>
+      </div>
+
+      <div class="eumu-result-tagging">
+        <p class="eumu-task-label"><i class="fa-solid fa-tags" aria-hidden="true"></i> Image tagging</p>
+        <dl>
+          <div>
+            <dt>Quality</dt>
+            <dd>{% for tag in example.quality %}<span>{{ tag | escape }}</span>{% endfor %}</dd>
+          </div>
+          <div>
+            <dt>Scene</dt>
+            <dd><span>{{ example.scene | escape }}</span></dd>
+          </div>
+          <div>
+            <dt>Event</dt>
+            <dd>{% for tag in example.events %}<span>{{ tag | escape }}</span>{% endfor %}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="eumu-result-caption">
+        <p class="eumu-task-label"><i class="fa-solid fa-quote-left" aria-hidden="true"></i> Image captioning</p>
+        <p>{{ example.caption | escape }}</p>
+      </div>
+    </article>
+  {% endfor %}
+</div>

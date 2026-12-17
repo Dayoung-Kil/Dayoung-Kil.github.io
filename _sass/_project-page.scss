@@ -9,6 +9,8 @@
   --global-code-bg-color: color-mix(in srgb, var(--global-theme-color) 9%, var(--global-bg-color));
   --project-surface: #fff;
   --project-highlight: #dc2626;
+  --project-title-color: #000;
+  --project-subtitle-color: #000;
 
   min-height: 100vh;
   padding: 0;
@@ -22,7 +24,7 @@
   --project-content-width: 64rem;
   --project-gutter: clamp(1rem, 4vw, 2.5rem);
   --project-accent-text: #000;
-  --project-muted-text: #20263d;
+  --project-muted-text: #000;
 
   max-width: calc(var(--project-content-width) + 2 * var(--project-gutter));
   margin-inline: auto;
@@ -45,6 +47,7 @@
       font-family: "League Spartan", "Figtree", system-ui, sans-serif;
       font-size: clamp(3rem, 7vw, 4.5rem);
       font-weight: 900;
+      color: var(--project-title-color);
       letter-spacing: 0;
       line-height: 0.98;
       text-wrap: balance;
@@ -90,14 +93,16 @@
     max-width: var(--project-content-width);
     margin: 0 auto clamp(1.75rem, 4vw, 2.5rem);
     padding: clamp(1rem, 3vw, 1.55rem);
-    border: 1px solid #e7e7e7;
+    border: 1px solid color-mix(in srgb, var(--global-text-color) 10%, transparent);
     border-radius: 0.85rem;
     background: var(--project-surface);
+    box-shadow: 0 0.35rem 1.1rem color-mix(in srgb, var(--global-text-color) 4%, transparent);
 
     h2 {
       margin: 0 0 0.5rem;
       font-size: 2rem;
       font-weight: 800;
+      color: var(--project-title-color);
       letter-spacing: -0.02em;
       line-height: 1.2;
       text-transform: none;
@@ -208,12 +213,12 @@
     margin-inline: auto;
 
     .project-section {
-      margin: 1.1rem 0;
+      margin: 1.25rem 0;
       padding: clamp(1.1rem, 3vw, 1.75rem);
-      border: 1px solid color-mix(in srgb, var(--global-text-color) 9%, transparent);
+      border: 1px solid color-mix(in srgb, var(--global-text-color) 11%, transparent);
       border-radius: 1rem;
       background: var(--project-surface);
-      box-shadow: 0 0.4rem 1.4rem color-mix(in srgb, var(--global-text-color) 4%, transparent);
+      box-shadow: 0 0.45rem 1.35rem color-mix(in srgb, var(--global-text-color) 5%, transparent);
 
       > :first-child {
         margin-top: 0;
@@ -228,7 +233,7 @@
       margin: 0 0 0.8rem;
       padding-top: 0.85rem;
       border-top: 0;
-      color: var(--global-text-color);
+      color: var(--project-title-color);
       font-family: "League Spartan", "Figtree", system-ui, sans-serif;
       font-size: clamp(1.875rem, 4vw, 2.25rem);
       font-weight: 800;
@@ -248,6 +253,7 @@
       border-left: 2px solid var(--global-theme-color);
       font-size: 1.25rem;
       font-weight: 700;
+      color: var(--project-subtitle-color);
       letter-spacing: -0.01em;
       text-transform: none;
       scroll-margin-top: 1.5rem;
@@ -325,6 +331,32 @@
           max-width: 20rem;
           height: auto;
           margin-inline: auto;
+        }
+
+        .project-task-photo {
+          display: block;
+          width: 100%;
+          height: auto;
+          max-height: 11rem;
+          object-fit: contain;
+          border-radius: 0.35rem;
+        }
+
+        .project-task-detection-pair {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          align-items: center;
+          gap: 0.35rem;
+          padding: 0.45rem;
+
+          img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: auto;
+            object-fit: contain;
+            border-radius: 0.25rem;
+          }
         }
 
         blockquote {
@@ -407,7 +439,334 @@
         }
       }
     }
+
+    .eumu-result-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+
+      @media (max-width: 48rem) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .eumu-result-card {
+      display: grid;
+      align-content: start;
+      gap: 0.95rem;
+      min-width: 0;
+      padding: 1.05rem;
+      border: 1px solid color-mix(in srgb, var(--global-text-color) 13%, transparent);
+      border-radius: 0.8rem;
+      background: #fff;
+      box-shadow: 0 0.25rem 0.8rem color-mix(in srgb, var(--global-text-color) 4%, transparent);
+    }
+
+    .eumu-result-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin: 0;
+
+      > span {
+        display: grid;
+        width: 1.9rem;
+        height: 1.9rem;
+        flex: 0 0 auto;
+        place-items: center;
+        border-radius: 0.5rem;
+        background: #242424;
+        color: #fff;
+        box-shadow: 0 0.15rem 0.35rem color-mix(in srgb, #000 12%, transparent);
+        font-size: 0.78rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: 0.025em;
+      }
+
+      h3 {
+        margin: 0;
+        padding: 0;
+        border: 0;
+        font-size: 1.25rem;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+      }
+    }
+
+    .eumu-result-images {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+
+      figure {
+        min-width: 0;
+        margin: 0;
+      }
+
+      img {
+        display: block;
+        width: 100%;
+        max-width: none;
+        height: auto;
+        max-height: none;
+        aspect-ratio: auto;
+        object-fit: contain;
+        border-radius: 0.5rem;
+      }
+
+      figcaption {
+        margin: 0.35rem 0 0;
+        font-size: 0.78rem;
+        line-height: 1.3;
+        text-align: start;
+      }
+    }
+
+    .eumu-task-label {
+      margin: 0 0 0.35rem;
+      color: #000;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0;
+      line-height: 1.25;
+      text-transform: none;
+
+      > i {
+        margin-inline-end: 0.28rem;
+        color: color-mix(in srgb, var(--global-text-color) 62%, transparent);
+        font-size: 0.84em;
+      }
+    }
+
+    .eumu-eyebrow {
+      margin: 0 0 0.45rem;
+      color: #000;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+      text-transform: uppercase;
+
+      > i {
+        margin-inline-end: 0.28rem;
+        color: color-mix(in srgb, var(--global-text-color) 62%, transparent);
+        font-size: 0.9em;
+      }
+    }
+
+    .eumu-result-tagging {
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--global-divider-color);
+
+      dl {
+        display: grid;
+        gap: 0.35rem;
+        margin: 0;
+      }
+
+      dl > div {
+        display: grid;
+        grid-template-columns: 4.5rem minmax(0, 1fr);
+        align-items: start;
+        gap: 0.35rem;
+      }
+
+      dt {
+        padding-top: 0.18rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+
+      dd {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+        margin: 0;
+
+        span {
+          padding: 0.2rem 0.48rem;
+          border-radius: 999px;
+          background: var(--global-bg-color);
+          font-size: 0.78rem;
+          font-weight: 600;
+          line-height: 1.35;
+        }
+      }
+    }
+
+    .eumu-result-caption {
+      padding: 0.7rem 0.8rem;
+      border-inline-start: 3px solid color-mix(in srgb, var(--global-text-color) 28%, transparent);
+      border-radius: 0 0.35rem 0.35rem 0;
+      background: var(--global-bg-color);
+
+      > p:last-child {
+        margin: 0;
+        font-size: 0.9375rem;
+        line-height: 1.55;
+      }
+    }
   }
+
+    .eumu-challenge-demo {
+      display: grid;
+      grid-template-columns: minmax(12rem, 0.72fr) 2rem minmax(0, 1.8fr);
+      gap: 0.85rem;
+      margin: 1.25rem 0;
+
+      .eumu-challenge-source,
+      .eumu-challenge-output-panel {
+        min-width: 0;
+        padding: 0.85rem;
+        border: 1px solid var(--global-divider-color);
+        border-radius: 0.6rem;
+        background: var(--project-surface);
+      }
+
+      .eumu-challenge-output-panel {
+        background: var(--global-bg-color);
+
+        > .eumu-task-label { font-weight: 800; }
+      }
+
+      .eumu-challenge-connector {
+        align-self: center;
+        color: var(--project-muted-text);
+        font-size: 1.8rem;
+        text-align: center;
+      }
+
+      .eumu-eyebrow {
+        margin: 0 0 0.55rem;
+        color: #000;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+      }
+
+      .eumu-challenge-source {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        img {
+          display: block;
+          width: 100%;
+          height: auto;
+          border-radius: 0.4rem;
+        }
+
+        > p:last-child {
+          margin: 0.6rem 0 0;
+          font-size: 0.9rem;
+          font-weight: 700;
+          text-align: center;
+        }
+      }
+
+      .eumu-challenge-outputs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+
+        > article {
+          min-width: 0;
+          padding: 0.75rem;
+          border: 1px solid var(--global-divider-color);
+          border-radius: 0.5rem;
+          background: var(--project-surface);
+        }
+
+        .eumu-task-label { font-weight: 800; }
+
+        > article > p:last-child {
+          margin: 0.45rem 0 0;
+          color: var(--project-muted-text);
+          font-size: 0.84rem;
+          line-height: 1.4;
+        }
+
+        img {
+          display: block;
+          width: 100%;
+          height: auto;
+          max-height: 9rem;
+          object-fit: contain;
+          border-radius: 0.35rem;
+        }
+
+        blockquote {
+          margin: 0;
+          padding: 0 0 0 0.65rem;
+          border-inline-start: 2px solid color-mix(in srgb, var(--global-text-color) 28%, transparent);
+          background: transparent;
+          color: var(--global-text-color);
+          font-size: 0.9rem;
+
+          p {
+            margin: 0;
+            line-height: 1.5;
+          }
+        }
+
+        .eumu-challenge-caption {
+          grid-column: 1 / -1;
+        }
+      }
+
+      .eumu-challenge-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+
+        span {
+          padding: 0.28rem 0.5rem;
+          border: 1px solid var(--global-divider-color);
+          border-radius: 0.3rem;
+          background: var(--global-bg-color);
+          color: var(--global-text-color);
+          font-size: 0.82rem;
+          font-weight: 600;
+        }
+      }
+
+      .eumu-challenge-object-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+
+        span {
+          padding: 0.28rem 0.5rem;
+          border: 1px solid var(--global-divider-color);
+          border-radius: 0.3rem;
+          background: var(--global-bg-color);
+          color: var(--global-text-color);
+          font-size: 0.82rem;
+          font-weight: 600;
+        }
+      }
+
+      @media (max-width: 48rem) {
+        grid-template-columns: minmax(0, 1fr);
+
+        .eumu-challenge-connector {
+          justify-self: center;
+          transform: rotate(90deg);
+        }
+      }
+
+      @media (max-width: 34rem) {
+        .eumu-challenge-outputs {
+          grid-template-columns: minmax(0, 1fr);
+
+          .eumu-challenge-caption { grid-column: auto; }
+        }
+      }
+    }
 
   .project-flow {
     --flow-gap: clamp(1.4rem, 3vw, 2.25rem);
@@ -505,6 +864,667 @@
     }
   }
 
+  .eumu-method-diagram {
+    display: grid;
+    gap: 0.85rem;
+    max-width: 70rem;
+    margin: 1.25rem auto 1.5rem;
+
+    .eumu-method-flow {
+      display: grid;
+      grid-template-columns: minmax(17rem, 1.1fr) 1.5rem minmax(15rem, 1fr) 1.5rem minmax(14rem, 0.9fr);
+      align-items: stretch;
+      gap: 0.65rem;
+    }
+
+    .eumu-method-input,
+    .eumu-method-encoder,
+    .eumu-method-predictions,
+    .eumu-method-refinement {
+      min-width: 0;
+      padding: 0.85rem;
+      border: 1px solid var(--global-divider-color);
+      border-radius: 0.65rem;
+      background: var(--project-surface);
+    }
+
+    .eumu-method-kicker {
+      margin: 0 0 0.65rem;
+      color: var(--project-muted-text);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.055em;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+
+    .eumu-method-input {
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin-bottom: 0.7rem;
+        border-radius: 0.4rem;
+      }
+    }
+
+    .eumu-method-prompts {
+      display: grid;
+      gap: 0.45rem;
+
+      p {
+        margin: 0;
+        padding-top: 0.4rem;
+        border-top: 1px solid var(--global-divider-color);
+        font-size: 0.78rem;
+        line-height: 1.38;
+      }
+
+      strong,
+      q {
+        display: block;
+      }
+
+      strong {
+        margin-bottom: 0.15rem;
+        font-size: 0.74rem;
+      }
+
+      q {
+        color: var(--project-muted-text);
+      }
+    }
+
+    .eumu-method-arrow {
+      align-self: center;
+      color: var(--project-muted-text);
+      font-size: 1.8rem;
+      font-weight: 500;
+      line-height: 1;
+      text-align: center;
+    }
+
+    .eumu-method-encoder {
+      display: grid;
+      align-content: start;
+
+      .eumu-method-architecture {
+        display: grid;
+        align-content: center;
+        gap: 0.45rem;
+        height: 100%;
+      }
+
+      .eumu-method-streams {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.4rem;
+      }
+
+      .eumu-method-streams article {
+        display: grid;
+        align-content: center;
+        gap: 0.3rem;
+        min-height: 5rem;
+        padding: 0.5rem;
+        border: 1px solid var(--global-divider-color);
+        border-radius: 0.45rem;
+        background: var(--global-bg-color);
+        text-align: center;
+      }
+
+      .eumu-method-streams strong,
+      .eumu-method-transformer strong,
+      .eumu-method-transformer span {
+        font-size: 0.82rem;
+        font-weight: 800;
+        line-height: 1.25;
+      }
+
+      .eumu-method-streams span {
+        color: var(--project-muted-text);
+        font-size: 0.72rem;
+        line-height: 1.3;
+      }
+
+      .eumu-method-down-arrow {
+        display: block;
+        color: var(--project-muted-text);
+        font-size: 1.15rem;
+        line-height: 1;
+        text-align: center;
+      }
+
+      .eumu-method-transformer {
+        display: grid;
+        gap: 0.38rem;
+        padding: 0.6rem;
+        border: 1px solid var(--global-divider-color);
+        border-radius: 0.45rem;
+        background: #fff;
+        text-align: center;
+      }
+
+      .eumu-method-transformer span {
+        color: var(--project-muted-text);
+      }
+    }
+
+    .eumu-method-predictions {
+      display: grid;
+      align-content: start;
+      gap: 0.5rem;
+
+      .eumu-method-kicker { margin-bottom: 0.1rem; }
+
+      article {
+        display: grid;
+        gap: 0.22rem;
+        padding: 0.6rem 0.65rem;
+        border: 1px solid var(--global-divider-color);
+        border-radius: 0.45rem;
+        background: var(--global-bg-color);
+      }
+
+      strong { font-size: 0.88rem; }
+
+      span {
+        color: var(--project-muted-text);
+        font-size: 0.78rem;
+        line-height: 1.38;
+      }
+    }
+
+    .eumu-method-refinement > div {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.55rem;
+
+      article {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        min-width: 0;
+        padding: 0.6rem;
+        border-radius: 0.45rem;
+        background: var(--global-bg-color);
+        font-size: 0.8rem;
+        text-align: center;
+      }
+
+      span { color: var(--project-muted-text); }
+      b { color: var(--project-muted-text); }
+      strong { font-size: 0.8rem; }
+    }
+
+    @media (max-width: 58rem) {
+      .eumu-method-flow {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .eumu-method-arrow {
+        transform: rotate(90deg);
+      }
+
+    }
+
+    @media (max-width: 36rem) {
+      .eumu-method-refinement > div {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+    }
+  }
+
+  .eumu-method-diagram {
+    .eumu-method-inputs {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 0.75rem;
+    }
+
+    .eumu-method-image-input,
+    .eumu-method-prompt-input,
+    .eumu-method-lane,
+    .eumu-method-refinement {
+      min-width: 0;
+      padding: 0.85rem;
+      border: 1px solid var(--global-divider-color);
+      border-radius: 0.65rem;
+      background: var(--project-surface);
+    }
+
+    .eumu-method-kicker,
+    .eumu-method-lane-label {
+      margin: 0 0 0.65rem;
+      color: var(--project-subtitle-color);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+
+    .eumu-method-image-input img {
+      display: block;
+      width: 100%;
+      max-height: 17rem;
+      height: auto;
+      object-fit: contain;
+      border: 0;
+      border-radius: 0.45rem;
+    }
+
+    .eumu-method-prompts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+
+      p {
+        display: grid;
+        align-content: start;
+        gap: 0.35rem;
+        min-width: 0;
+        margin: 0;
+        padding: 0.55rem;
+        border: 1px solid var(--global-divider-color);
+        border-radius: 0.45rem;
+        background: var(--global-bg-color);
+        font-size: 0.8rem;
+        line-height: 1.35;
+      }
+
+      strong {
+        color: var(--project-subtitle-color);
+        font-size: 0.78rem;
+        font-weight: 800;
+      }
+
+      code {
+        color: var(--global-text-color);
+        font-size: 0.75rem;
+        overflow-wrap: anywhere;
+      }
+    }
+
+    .eumu-method-model-label {
+      margin: 0.15rem 0 -0.25rem;
+      color: var(--project-title-color);
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-align: center;
+
+      span {
+        margin-left: 0.35rem;
+        color: var(--project-muted-text);
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+    }
+
+    .eumu-method-network {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 1.5rem minmax(10rem, 0.8fr) 1.5rem minmax(0, 1.15fr);
+      align-items: stretch;
+      gap: 0.55rem;
+    }
+
+    .eumu-method-embedding-inputs,
+    .eumu-method-transformer-core,
+    .eumu-method-token-outputs {
+      display: grid;
+      align-content: center;
+      gap: 0.5rem;
+      min-width: 0;
+      padding: 0.75rem;
+      border: 1px solid var(--global-divider-color);
+      border-radius: 0.6rem;
+      background: var(--project-surface);
+
+      .eumu-method-lane-label { margin-bottom: 0.15rem; }
+
+      article {
+        display: grid;
+        gap: 0.22rem;
+        min-width: 0;
+        padding: 0.6rem;
+        border: 1px solid var(--global-divider-color);
+        border-radius: 0.45rem;
+        background: var(--global-bg-color);
+      }
+
+      strong {
+        color: var(--project-subtitle-color);
+        font-size: 0.82rem;
+        font-weight: 800;
+        line-height: 1.3;
+      }
+
+      span,
+      small {
+        color: var(--global-text-color);
+        font-size: 0.75rem;
+        line-height: 1.35;
+      }
+    }
+
+    .eumu-method-embedding-inputs > article:first-of-type {
+      border-inline-start: 3px solid var(--project-title-color);
+    }
+
+    .eumu-method-embedding-inputs > article:last-child {
+      border-inline-start: 3px solid var(--project-subtitle-color);
+    }
+
+    .eumu-method-transformer-core {
+      align-content: center;
+      justify-items: center;
+      padding: 1rem 0.7rem;
+      background: color-mix(in srgb, var(--project-title-color) 8%, white);
+      text-align: center;
+
+      .eumu-method-lane-label {
+        color: var(--project-title-color);
+        font-size: 0.9rem;
+      }
+
+      > span { color: var(--project-muted-text); }
+    }
+
+    .eumu-method-network-arrow {
+      align-self: center;
+      color: var(--project-subtitle-color);
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .eumu-method-token-outputs {
+      .eumu-method-visual-output {
+        background: color-mix(in srgb, var(--project-title-color) 7%, white);
+      }
+
+      .eumu-method-text-output {
+        background: color-mix(in srgb, var(--project-subtitle-color) 8%, white);
+      }
+    }
+
+    .eumu-method-pathways {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .eumu-method-lane-label {
+      margin-bottom: 0.55rem;
+    }
+
+    .eumu-method-track {
+      display: flex;
+      align-items: stretch;
+      gap: 0.4rem;
+
+      > article {
+        display: grid;
+        flex: 1 1 0;
+        align-content: center;
+        justify-items: center;
+        min-width: 0;
+        min-height: 4.25rem;
+        padding: 0.45rem;
+        border: 1px solid var(--global-divider-color);
+        border-radius: 0.45rem;
+        background: var(--global-bg-color);
+        text-align: center;
+      }
+
+      strong {
+        color: var(--project-subtitle-color);
+        font-size: 0.82rem;
+        font-weight: 800;
+        line-height: 1.3;
+      }
+
+      small {
+        margin-top: 0.2rem;
+        color: var(--global-text-color);
+        font-size: 0.72rem;
+        line-height: 1.3;
+      }
+
+      > span {
+        display: grid;
+        flex: 0 0 1rem;
+        place-items: center;
+        color: var(--project-subtitle-color);
+        font-size: 1.05rem;
+        font-weight: 700;
+      }
+
+      .eumu-method-token {
+        background: color-mix(in srgb, var(--project-title-color) 9%, white);
+      }
+
+      .eumu-method-task {
+        border-color: color-mix(in srgb, var(--project-title-color) 45%, white);
+        background: color-mix(in srgb, var(--project-title-color) 6%, white);
+      }
+    }
+
+    .eumu-method-refinement {
+      background: var(--global-bg-color);
+
+      > .eumu-method-kicker { margin-bottom: 0.5rem; }
+
+      > div {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 58rem) {
+      .eumu-method-network {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .eumu-method-network-arrow {
+        justify-self: center;
+        transform: rotate(90deg);
+      }
+
+      .eumu-method-track {
+        flex-direction: column;
+
+        > article { min-height: 3.3rem; }
+
+        > span {
+          flex-basis: auto;
+          transform: rotate(90deg);
+        }
+      }
+    }
+
+    @media (max-width: 40rem) {
+      .eumu-method-inputs,
+      .eumu-method-prompts,
+      .eumu-method-embedding-inputs,
+      .eumu-method-refinement > div {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .eumu-method-image-input img { max-height: none; }
+    }
+  }
+
+  .eumu-method-diagram {
+    gap: 0.6rem;
+    margin-top: 1rem;
+
+    .eumu-method-inputs {
+      grid-template-columns: minmax(10rem, 0.65fr) minmax(0, 1.35fr);
+      align-items: center;
+      padding: 0.75rem;
+      border: 0;
+      border-radius: 0.5rem;
+      background: var(--global-bg-color);
+    }
+
+    .eumu-method-inputs > img {
+      display: block;
+      width: 100%;
+      max-height: 11rem;
+      height: auto;
+      object-fit: contain;
+      border: 0;
+      border-radius: 0.35rem;
+    }
+
+    .eumu-method-inputs > div > p:not(.eumu-method-kicker) {
+      margin: 0.35rem 0;
+      line-height: 1.5;
+    }
+
+    .eumu-method-kicker {
+      margin: 0 0 0.35rem;
+      color: #000;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .eumu-method-inputs code {
+      display: inline-block;
+      margin: 0.12rem 0.2rem 0.12rem 0;
+      padding: 0.17rem 0.34rem;
+      border: 0;
+      border-radius: 0.22rem;
+      background: #fff;
+      color: #000;
+      font-size: 0.78rem;
+      overflow-wrap: anywhere;
+    }
+
+    .eumu-method-model-label {
+      margin: 0.1rem 0 0;
+      color: #000;
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-align: center;
+
+      span {
+        color: #000;
+        font-size: 0.8rem;
+        font-weight: 500;
+      }
+    }
+
+    .eumu-method-flow {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 1.5rem minmax(8rem, 0.62fr) 1.5rem minmax(0, 1fr);
+      align-items: stretch;
+      gap: 0.45rem;
+    }
+
+    .eumu-method-representations,
+    .eumu-method-transformer,
+    .eumu-method-token-paths {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.35rem;
+      min-width: 0;
+      padding: 0.65rem;
+      border: 0;
+      border-radius: 0.45rem;
+      background: var(--global-bg-color);
+    }
+
+    .eumu-method-flow .eumu-method-kicker {
+      margin-bottom: 0.15rem;
+    }
+
+    .eumu-method-flow p:not(.eumu-method-kicker) {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.4;
+    }
+
+    .eumu-method-flow strong {
+      color: #000;
+      font-weight: 800;
+    }
+
+    .eumu-method-flow small {
+      color: #000;
+      font-size: 0.76rem;
+    }
+
+    .eumu-method-transformer {
+      align-items: center;
+      border: 1px solid var(--global-divider-color);
+      background: #fff;
+      text-align: center;
+    }
+
+    .eumu-method-token-paths > p:not(.eumu-method-kicker) + p {
+      padding-top: 0.35rem;
+      border-top: 1px solid var(--global-divider-color);
+    }
+
+    .eumu-method-arrow {
+      align-self: center;
+      color: #000;
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .eumu-method-refinement {
+      margin: 0;
+      padding: 0.55rem 0.7rem;
+      border: 0;
+      border-radius: 0.4rem;
+      background: var(--global-bg-color);
+      color: #000;
+      font-size: 0.86rem;
+      line-height: 1.5;
+
+      strong { font-weight: 800; }
+    }
+
+    @media (max-width: 58rem) {
+      .eumu-method-flow { grid-template-columns: minmax(0, 1fr); }
+      .eumu-method-arrow { transform: rotate(90deg); }
+    }
+
+    @media (max-width: 40rem) {
+      .eumu-method-inputs { grid-template-columns: minmax(0, 1fr); }
+      .eumu-method-inputs > img { max-height: none; }
+    }
+  }
+
+  h3.eumu-subsection-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 1.35rem 0 0.55rem;
+    padding: 0;
+    border: 0;
+    color: #000;
+    font-size: 1.12rem;
+    font-weight: 800;
+
+    &::before {
+      width: 0.48rem;
+      height: 0.48rem;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: #000;
+      content: "";
+    }
+  }
+
   figure {
     margin: 1.1rem 0 1.4rem;
 
@@ -577,6 +1597,10 @@
       line-height: 1.25;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
+    }
+
+    dd.project-emphasis {
+      color: var(--project-highlight);
     }
   }
 

@@ -1,0 +1,30 @@
+<div class="eumu-method-diagram" aria-label="Image and text embeddings enter the Florence-2 transformer encoder. Visual tokens drive tagging; text passes through the decoder to detection and captioning.">
+  <div class="eumu-method-inputs">
+    <img src="{{ '/assets/img/projects/eumu/viz/04_baseball_sports_event_input.jpg' | relative_url }}" alt="Baseball input image, matching The challenge example" data-zoomable loading="lazy">
+    <div>
+      <p class="eumu-method-kicker eumu-eyebrow">Text prompt tokens</p>
+      <p><code>&lt;OD&gt;</code> <code>&lt;OPEN_VOCABULARY_DETECTION&gt;</code></p>
+      <p><code>&lt;CAPTION_TO_PHRASE_GROUNDING&gt;</code> <code>&lt;MORE_DETAILED_CAPTION&gt;</code></p>
+    </div>
+  </div>
+
+  <p class="eumu-method-model-label">Florence-2-base <span>Frozen</span></p>
+
+  <div class="eumu-method-flow">
+    <div class="eumu-method-representations">
+      <p class="eumu-method-kicker eumu-eyebrow">Inputs to encoder</p>
+      <p><strong>Image encoder</strong> <span>&rarr; Visual embeddings</span></p>
+      <p><strong>Text embeddings</strong></p>
+    </div>
+    <span class="eumu-method-arrow" aria-hidden="true">&rarr;</span>
+    <div class="eumu-method-transformer"><strong>Transformer encoder</strong></div>
+    <span class="eumu-method-arrow" aria-hidden="true">&rarr;</span>
+    <div class="eumu-method-token-paths">
+      <p class="eumu-method-kicker eumu-eyebrow">Task pathways</p>
+      <p><strong>Visual tokens</strong> <span>&rarr; Tagging heads</span><small>Quality · scene · event</small></p>
+      <p><strong>Transformer decoder &rarr; Text tokens</strong><span>&rarr; Detection + captioning</span></p>
+    </div>
+  </div>
+
+  <p class="eumu-method-refinement"><strong>Refinement:</strong> Caption cues &rarr; detection; detection cues &rarr; captions and semantic tags; image statistics &rarr; quality tags.</p>
+</div>
