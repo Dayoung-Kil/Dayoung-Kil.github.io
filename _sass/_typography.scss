@@ -4,6 +4,68 @@
 
 @use "variables" as v;
 
+// A restrained pointer-following accent for the main name and project titles.
+.interactive-type {
+  background-image:
+    radial-gradient(
+      ellipse 5.5rem 2.5rem at var(--type-x, 0%) var(--type-y, 0%),
+      rgba(220, 38, 38, 0.9) 0%,
+      rgba(220, 38, 38, 0.55) 34%,
+      transparent 78%
+    ),
+    linear-gradient(var(--global-text-color), var(--global-text-color));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interactive-type {
+    background-image: none;
+    color: var(--global-text-color);
+    -webkit-text-fill-color: currentColor;
+  }
+}
+
+.home-research h2,
+.home-section-header h2,
+.project-section > h2 {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+
+  &::after {
+    position: absolute;
+    bottom: -0.28rem;
+    left: var(--title-rule-x, 0px);
+    width: 2.35rem;
+    height: 2px;
+    border-radius: 2px;
+    background: #dc2626;
+    content: "";
+    opacity: 0.42;
+    transform: scaleX(0.42);
+    transform-origin: left center;
+    transition: left 100ms ease-out, transform 190ms ease-out, opacity 190ms ease-out;
+  }
+
+  &:hover::after,
+  &.title-rule-active::after,
+  &:focus-within::after {
+    opacity: 0.9;
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-research h2::after,
+  .home-section-header h2::after,
+  .project-section > h2::after {
+    transition: none;
+  }
+}
+
 p,
 h1,
 h2,
