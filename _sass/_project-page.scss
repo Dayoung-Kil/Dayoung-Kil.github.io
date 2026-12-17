@@ -2251,10 +2251,12 @@
 
 .project-page--eumu .project-overview,
 .project-page--aigid .project-overview {
-  border-color: color-mix(in srgb, #ffcb56 34%, #fff);
+  border-color: color-mix(in srgb, #161616 12%, #fff);
+  border-top: 2px solid #dc2626;
   background: linear-gradient(
     135deg,
-    color-mix(in srgb, #ffcb56 10%, #fff) 0%,
-    #fff 58%
+    #fff 0%,
+    #fafafa 100%
   );
+  box-shadow: 0 0.45rem 1.35rem color-mix(in srgb, #000 5%, transparent);
 }
