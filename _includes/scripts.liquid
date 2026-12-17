@@ -377,6 +377,6 @@
   <script defer src="{{ '/assets/js/newsletter.js' | relative_url | bust_file_cache }}"></script>
 {% endif %}
 
-{% if page.url == '/' or page.layout == 'project' %}
+{% if page.layout == 'project' %}
   <script defer src="{{ '/assets/js/interactive-type.js' | relative_url | bust_file_cache }}" type="text/javascript"></script>
 {% endif %}

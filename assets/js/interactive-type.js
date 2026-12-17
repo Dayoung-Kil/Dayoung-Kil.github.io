@@ -6,11 +6,11 @@
     (CSS.supports("background-clip", "text") || CSS.supports("-webkit-background-clip", "text"));
 
   const mainTitles = document.querySelectorAll(
-    ".home-about .post-title, .project-header h1, .project-overview h2"
+    ".project-header h1, .project-overview h2"
   );
 
   const ruleHeadings = document.querySelectorAll(
-    ".home-research h2, .home-section-header h2, .project-section > h2"
+    ".project-section > h2"
   );
 
   if (finePointer.matches && !reducedMotion.matches) {

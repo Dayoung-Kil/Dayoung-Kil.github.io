@@ -28,8 +28,6 @@
   }
 }
 
-.home-research h2,
-.home-section-header h2,
 .project-section > h2 {
   position: relative;
   width: fit-content;
@@ -59,8 +57,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-research h2::after,
-  .home-section-header h2::after,
   .project-section > h2::after {
     transition: none;
   }
