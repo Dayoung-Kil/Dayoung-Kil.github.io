@@ -6,13 +6,18 @@ img: assets/img/projects/eumu/teaser.png
 importance: 1
 category: 2026
 type: award
+project_style: eumu
 paper: https://arxiv.org/abs/2609.19451
+paper_label: arXiv
+paper_icon: ai ai-arxiv
 github: https://github.com/Dayoung-Kil/EUMU
 model: https://huggingface.co/Dayoung-space/EUMU
 project_context: 1st Place | MUMU Track | 8th LSVOS Challenge at ECCV 2026
 project_people: Dayoung Kil and Seong-heum Kim
 project_affiliation: Soongsil University
 project_headline: "Three vision tasks, one model"
+project_abstract: >-
+  The Mobile Unified Multimodal Understanding (MUMU) Challenge requires a single efficient model to jointly perform multi-concept image tagging, open-vocabulary object detection, and image captioning. We present Efficient Unified Multimodal Understanding (EUMU), the winning solution for the MUMU Track of the 8th LSVOS Challenge. EUMU builds on a shared pretrained multimodal model, using its prompt-based capabilities for detection and captioning and training lightweight heads on shared visual features to predict quality, scene, and event tags. Rather than treating the three tasks independently, EUMU applies task-aware inference refinement by reusing task outputs as cross-task cues. For detection, caption cues help recover objects missed by the initial detection. For captioning, detection cues help refine the caption to better reflect the detected objects. For tagging, image statistics refine quality predictions, while caption and detection cues refine scene and event predictions. This design unifies all three tasks within a single model while satisfying the challenge's resource constraints. EUMU contains 239.169M parameters, requires 23.947 GFLOPs, uses 4.5 GB of peak inference memory, and achieves a final challenge score of 17.3409.
 project_results:
   - label: MUMU Track placement
     value: 1st
@@ -150,5 +155,22 @@ At 224 × 224, inference used 23.947 GFLOPs. Task-aware refinement improved tagg
 | Score  |               27.1808 |                    8.2151 |          47.3354 |
 
 </div>
+
+</section>
+
+<section class="project-section" markdown="1">
+
+## BibTeX
+
+```bibtex
+@article{kil2026eumu,
+  title         = {Efficient Unified Multimodal Understanding (EUMU): Winning Solution for the MUMU Track at the 8th LSVOS Challenge},
+  author        = {Kil, Dayoung and Kim, Seong-heum},
+  journal       = {arXiv preprint arXiv:2609.19451},
+  year          = {2026},
+  doi           = {10.48550/arXiv.2609.19451},
+  url           = {https://arxiv.org/abs/2609.19451}
+}
+```
 
 </section>

@@ -5,7 +5,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=League+Spartan:wght@800;900&amp;display=swap">
   </head>
   <body class="project-document">
-    <main class="project-page" id="project-content">
+    <main class="project-page{% if page.project_style %} project-page--{{ page.project_style | escape }}{% endif %}" id="project-content">
       <header class="project-header">
         <h1>{{ page.title | escape }}</h1>
         {% if page.project_people %}
@@ -22,7 +22,7 @@
           <div class="project-actions">
             {% if page.paper %}
               <a class="project-action" href="{{ page.paper | escape }}" target="_blank" rel="noopener noreferrer">
-                <i class="fa-solid fa-file-lines" aria-hidden="true"></i> Paper
+                <i class="{{ page.paper_icon | default: 'fa-solid fa-file-lines' | escape }}" aria-hidden="true"></i> {{ page.paper_label | default: 'Paper' | escape }}
               </a>
             {% endif %}
             {% if page.github %}
@@ -68,6 +68,12 @@
         <section class="project-overview" aria-labelledby="project-overview-title">
           <h2 id="project-overview-title">{{ page.project_headline | escape }}{% if page.project_headline_emphasis %} <span class="project-emphasis">{{ page.project_headline_emphasis | escape }}</span>{% endif %}</h2>
           <p>{{ page.description | escape }}</p>
+          {% if page.project_abstract %}
+            <div class="project-abstract">
+              <h3>Abstract</h3>
+              <p>{{ page.project_abstract | escape }}</p>
+            </div>
+          {% endif %}
           {% if page.project_results %}
             <dl class="project-metrics">
               {% for result in page.project_results %}
