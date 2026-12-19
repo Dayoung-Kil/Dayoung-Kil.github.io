@@ -27,9 +27,9 @@ latest_posts:
   limit: 3
 ---
 
-My research focuses on **efficient computer vision and multimodal learning**. As these models grow, their compute and memory demands make them harder to deploy on resource-constrained devices. I study **channel pruning**, **token pruning**, and **KV caching** to reduce inference costs. My goal is to make these models practical to deploy while preserving their ability to understand and reason across modalities.
+My research focuses on **efficient computer vision and multimodal learning**. As AI models continue to grow in scale and capability, their increasing computational and memory demands make them harder to use in practical settings. I am interested in developing approaches that improve efficiency without sacrificing the models’ ability to understand visual information, connect it with other modalities, and support **reliable reasoning**.
 
-Another focus of my research is **AI-generated image detection**. The pace of change in image generation and the ways images are shared online make reliable detection difficult. I aim to develop detectors that **generalize across generators** and remain reliable as images circulate online.
+More broadly, I hope to contribute to AI systems that are not only capable, but also **dependable and practical to use**. This includes improving how well they **generalize across diverse data** and operate under real-world constraints.
 
 <section class="home-research" aria-labelledby="research-interests">
   <h2 id="research-interests">Research interests</h2>
