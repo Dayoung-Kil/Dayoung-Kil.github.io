@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Achieved **1st place** in the **MUMU (Mobile Unified Multimodal Understanding) Track** of the **8th LSVOS Challenge** at **ECCV 2026** with **EUMU**, a single 239M-parameter model that jointly performs multi-concept tagging, open-vocabulary detection, and captioning.
+**1st place** with EUMU in the **MUMU (Mobile Unified Multimodal Understanding) Track** of the **8th LSVOS Challenge**, held in conjunction with **ECCV 2026**.

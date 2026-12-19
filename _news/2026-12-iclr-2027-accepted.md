@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-**Two first-author papers accepted to ICLR 2027!** *Beyond 2D Artifacts: Geometric Cues for AI-Generated Image Detection* and *Mind the Evidence: LLM-Aligned Visual Token Compression for VLMs* — both with Dayoung Kil as first author.
+**Two papers accepted to ICLR 2027!** The two papers focus on geometric cues for AI-generated image detection (*Beyond 2D Artifacts: Geometric Cues for AI-Generated Image Detection*) and visual token compression for VLMs (*Mind the Evidence: LLM-Aligned Visual Token Compression for VLMs*).
