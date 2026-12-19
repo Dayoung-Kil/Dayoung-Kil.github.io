@@ -1,7 +1,13 @@
+---
 metadata:
-  last_updated: '2026-12-14'
+  last_updated: '2026-12-19'
   source: manual (Google Scholar)
 papers:
+  UeHWp8X0CEIC:
+    title: 'Efficient Unified Multimodal Understanding (EUMU): Winning Solution for
+      the MUMU Track at the 8th LSVOS Challenge'
+    year: 2026
+    citations: 1
   qjMakFHDy7sC:
     title: One-Cycle Structured Pruning via Stability-Driven Subnetwork Search
     year: 2026
@@ -19,6 +25,7 @@ papers:
     year: 2022
     citations: 0
   d1gkVwhDpl0C:
-    title: Lightweight Deep Learning for Room Layout Estimation with a Single Panoramic Image
+    title: Lightweight Deep Learning for Room Layout Estimation with a Single Panoramic
+      Image
     year: 2022
     citations: 0
