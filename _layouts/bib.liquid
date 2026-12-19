@@ -46,7 +46,8 @@
   {% endif %}
 
   <!-- Entry bib key -->
-  <div id="{{ entry.key }}" class="{% if site.enable_publication_thumbnails %}col-sm-8{% else %}col-sm-10{% endif %}">
+  {% assign publication_topics = site.data.publication_topics.papers[entry.key] %}
+  <div id="{{ entry.key }}" class="{% if site.enable_publication_thumbnails %}col-sm-8{% else %}col-sm-10{% endif %}"{% if publication_topics %} data-publication-topics="{{ publication_topics | join: ' ' | escape }}"{% endif %}>
     <!-- Title -->
     <div class="title">{{ entry.title }}</div>
     <!-- Author -->

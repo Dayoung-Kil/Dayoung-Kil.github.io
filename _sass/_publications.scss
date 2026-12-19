@@ -382,6 +382,71 @@
   }
 }
 
+.publication-topic-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+  margin: 1.1rem 0 1.35rem;
+
+  .publication-filter-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-bottom: 0;
+    padding: 0.42rem 0.72rem 0.48rem;
+    border: 0;
+    border-bottom: 1px solid var(--global-divider-color);
+    border-radius: 0.35rem 0.35rem 0 0;
+    background: transparent;
+    color: var(--global-text-color);
+    font: inherit;
+    font-size: 0.84rem;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+
+    &:hover {
+      background: color-mix(in srgb, var(--global-theme-color) 5%, transparent);
+      border-bottom-color: color-mix(in srgb, var(--global-theme-color) 32%, transparent);
+    }
+
+    &:focus-visible {
+      outline: 2px solid color-mix(in srgb, var(--global-theme-color) 55%, transparent);
+      outline-offset: 2px;
+    }
+
+    &.is-active {
+      border-bottom-color: var(--global-theme-color);
+      background: transparent;
+      color: var(--global-theme-color);
+      font-weight: 600;
+
+      &:hover {
+        background: color-mix(in srgb, var(--global-theme-color) 5%, transparent);
+      }
+
+      .filter-count {
+        color: var(--global-theme-color) !important;
+        opacity: 1;
+      }
+    }
+
+    .filter-count {
+      font-size: 0.82em;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.8;
+    }
+
+    &[hidden] {
+      display: none;
+    }
+  }
+}
+
+.publication-list ol.bibliography > li[hidden] {
+  display: none !important;
+}
+
 .citation,
 .citation-number {
   color: var(--global-theme-color);

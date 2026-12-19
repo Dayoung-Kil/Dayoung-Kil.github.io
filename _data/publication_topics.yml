@@ -1,0 +1,19 @@
+categories:
+  - id: efficient-ai
+    label: Efficient AI
+  - id: visual-understanding
+    label: Visual Understanding
+
+papers:
+  kil2026eumu:
+    - visual-understanding
+  kil2025ocspruner:
+    - efficient-ai
+  ghimire2024structured:
+    - efficient-ai
+  ghimire2022survey:
+    - efficient-ai
+  kil2022iccas:
+    - visual-understanding
+  kil2022icros:
+    - visual-understanding

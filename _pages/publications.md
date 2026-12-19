@@ -13,6 +13,17 @@ nav_order: 2
 
 {% include bib_search.liquid %}
 
+<div class="publication-topic-filters" role="group" aria-label="Filter publications by research topic">
+  <button type="button" class="publication-filter-button is-active" data-publication-topic-filter="all" aria-pressed="true">
+    All <span class="filter-count" data-topic-count></span>
+  </button>
+  {% for category in site.data.publication_topics.categories %}
+    <button type="button" class="publication-filter-button" data-publication-topic-filter="{{ category.id }}" aria-pressed="false">
+      {{ category.label }} <span class="filter-count" data-topic-count></span>
+    </button>
+  {% endfor %}
+</div>
+
 <div class="publications publication-list">
 
 {% bibliography %}
@@ -26,3 +37,5 @@ nav_order: 2
     <time datetime="{{ site.data.citations.metadata.last_updated | date: '%Y-%m-%d' }}">{{ site.data.citations.metadata.last_updated | date: '%B %-d, %Y' }}</time>.
   </p>
 {% endif %}
+
+<script src="{{ '/assets/js/publication-filter.js' | relative_url | bust_file_cache }}" defer></script>
