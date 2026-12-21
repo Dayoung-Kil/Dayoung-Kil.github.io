@@ -1,7 +1,7 @@
 .project-document {
-  --global-bg-color: #f5f6f7;
-  --global-text-color: #000;
-  --global-text-color-light: #000;
+  --global-bg-color: #fafbfc;
+  --global-text-color: #242b33;
+  --global-text-color-light: #596474;
   --global-theme-color: #000;
   --global-hover-color: var(--global-theme-color);
   --global-hover-text-color: #fff;
@@ -9,8 +9,8 @@
   --global-code-bg-color: color-mix(in srgb, var(--global-theme-color) 9%, var(--global-bg-color));
   --project-surface: #fff;
   --project-highlight: #dc2626;
-  --project-title-color: #000;
-  --project-subtitle-color: #000;
+  --project-title-color: #17283e;
+  --project-subtitle-color: #34465a;
 
   min-height: 100vh;
   padding: 0;
@@ -24,7 +24,7 @@
   --project-content-width: 64rem;
   --project-gutter: clamp(1rem, 4vw, 2.5rem);
   --project-accent-text: #000;
-  --project-muted-text: #000;
+  --project-muted-text: #4d5968;
 
   max-width: calc(var(--project-content-width) + 2 * var(--project-gutter));
   margin-inline: auto;
@@ -240,10 +240,10 @@
     .project-section {
       margin: 1.25rem 0;
       padding: clamp(1.1rem, 3vw, 1.75rem);
-      border: 1px solid color-mix(in srgb, var(--global-text-color) 11%, transparent);
+      border: 1px solid #e8e6e1;
       border-radius: 1rem;
       background: var(--project-surface);
-      box-shadow: 0 0.45rem 1.35rem color-mix(in srgb, var(--global-text-color) 5%, transparent);
+      box-shadow: 0 0.35rem 1.2rem color-mix(in srgb, var(--project-title-color) 5%, transparent);
 
       > :first-child {
         margin-top: 0;
@@ -2251,12 +2251,8 @@
 
 .project-page--eumu .project-overview,
 .project-page--aigid .project-overview {
-  border-color: color-mix(in srgb, #161616 12%, #fff);
+  border-color: #e8e6e1;
   border-top: 2px solid #dc2626;
-  background: linear-gradient(
-    135deg,
-    #fff 0%,
-    #fafafa 100%
-  );
-  box-shadow: 0 0.45rem 1.35rem color-mix(in srgb, #000 5%, transparent);
+  background: var(--project-surface);
+  box-shadow: 0 0.35rem 1.2rem color-mix(in srgb, var(--project-title-color) 5%, transparent);
 }

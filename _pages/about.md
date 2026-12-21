@@ -27,9 +27,9 @@ latest_posts:
   limit: 3
 ---
 
-My research focuses on **efficient computer vision and multimodal learning**. As AI models continue to grow in scale and capability, their increasing computational and memory demands make them harder to use in practical settings. I am interested in developing approaches that improve efficiency without sacrificing the models’ ability to understand visual information, connect it with other modalities, and support **reliable reasoning**.
+My research focuses on **efficient computer vision and multimodal learning**. As AI models grow in scale and capability, their increasing computational and memory demands make them challenging to deploy in real-world settings. I am interested in developing methods that improve efficiency while preserving the ability of models to understand visual information, integrate information across modalities, and reason reliably.
 
-More broadly, I hope to contribute to AI systems that are not only capable, but also **dependable and practical to use**. This includes improving how well they **generalize across diverse data** and operate under real-world constraints.
+More broadly, my goal is to develop AI systems that are both **efficient and reliable in practice**. I am particularly interested in improving their ability to **generalize across diverse data and environments** and operate under real-world resource constraints.
 
 <section class="home-research" aria-labelledby="research-interests">
   <h2 id="research-interests">Research interests</h2>
