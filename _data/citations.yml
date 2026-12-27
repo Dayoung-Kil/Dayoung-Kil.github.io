@@ -1,6 +1,6 @@
 ---
 metadata:
-  last_updated: '2026-12-20'
+  last_updated: '2026-12-27'
   source: manual (Google Scholar)
 papers:
   UeHWp8X0CEIC:
@@ -19,7 +19,7 @@ papers:
   u5HHmVD_uO8C:
     title: A Survey on Efficient Convolutional Neural Networks and Hardware Acceleration
     year: 2022
-    citations: 296
+    citations: 299
   u-x6o8ySG0sC:
     title: Lightweight Room Layout Estimation using a Single Panoramic Image
     year: 2022
